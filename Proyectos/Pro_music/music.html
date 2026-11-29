@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#01080E">
+    <meta name="color-scheme" content="dark">
     <title>Fake Music</title>
     <link rel="shortcut icon" href="./src/imagenes/Logos/Fake_music_Logo.svg" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css" rel="stylesheet">
@@ -14,128 +16,142 @@
     <link rel="stylesheet" href="./src/style/grid/navbar.css">
     <link rel="stylesheet" href="./src/style/base.css">
     <link rel="stylesheet" href="./src/style/responsivo.css">
+    <link rel="stylesheet" href="./src/style/refinamiento.css">
     
 </head>
  
 <body>
 
-    <header class="cabecera container">
-        <a href="#"><img class="cabecera__logo" src="./src/imagenes/Logos/Fake_music.svg" alt="Logo de WaveCast"></a>
-        <button class="cabecera__boton"><img src="./src/imagenes/Iconos/flecha-volver.svg" alt="Flecha volver"></button>
-        <button class="cabecera__boton cabecera__boton__avanzar"><img src="./src/imagenes/Iconos/flecha-avanzar.svg" alt="Flecha avanzar"></button>      
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera container" id="inicio">
+        <a href="#inicio" aria-label="Fake Music, ir al inicio"><img class="cabecera__logo" src="./src/imagenes/Logos/Fake_music.svg" alt=""></a>
+        <button type="button" class="cabecera__boton" aria-label="Volver a la página anterior"><img src="./src/imagenes/Iconos/flecha-volver.svg" alt=""></button>
+        <button type="button" class="cabecera__boton cabecera__boton__avanzar" aria-label="Avanzar a la página siguiente"><img src="./src/imagenes/Iconos/flecha-avanzar.svg" alt=""></button>
     </header>
 
     <aside class="menu-lateral">
-        <a href="#" class="menu-lateral__logo"><img src="./src/imagenes/Logos/Fake_music.svg" alt="Logo de Fake Music"></a>
+        <a href="#inicio" class="menu-lateral__logo"><img src="./src/imagenes/Logos/Fake_music.svg" alt="Fake Music"></a>
         <nav>
             <ul>
-                <li class="menu-lateral__link activo"><button aria-label="Boton acceso home"><img src="./src/imagenes/Iconos/home_.svg" alt="Logo do Home">Home</button></li>
-                <li class="menu-lateral__link"><button aria-label="Boton acceso campo de busca"><img src="./src/imagenes/Iconos/search-blanco.svg" alt="Logo do Boton de busca">Busca</button></li>
-                <li class="menu-lateral__link"><button aria-label="Boton acceso su biblioteca"><img src="./src/imagenes/Iconos/bookmark-blanco.svg" alt="Logo do Boton su biblioteca">Su Biblioteca</button></li>
+            <li class="menu-lateral__link activo"><button type="button" data-action="home" aria-current="page" aria-label="Ir al inicio"><img src="./src/imagenes/Iconos/home_.svg" alt="">Home</button></li>
+            <li class="menu-lateral__link"><button type="button" data-action="search" aria-label="Buscar podcasts"><img src="./src/imagenes/Iconos/search-blanco.svg" alt="">Busca</button></li>
+            <li class="menu-lateral__link"><button type="button" data-action="library" aria-label="Ver biblioteca"><img src="./src/imagenes/Iconos/bookmark-blanco.svg" alt="">Su Biblioteca</button></li>
             </ul>
         </nav>
         <h3 class="menu-lateral__playlist">PLAYLISTS</h3>
         <ul>
-            <li class="menu-lateral__link"><button aria-label="Boton crear playlist"><img src="./src/imagenes/Iconos/add-box-blanco.svg" alt="Logo do Boton crear playlist">Crear Playlist</button></li>
-            <li class="menu-lateral__link"><button aria-label="Boton podcasts guardados"><img src="./src/imagenes/Iconos/stars-blanco.svg" alt="Logo do Boton Podcasts guardados">Podcasts guardados</button></li>
+            <li class="menu-lateral__link"><button type="button" data-action="my-playlists" aria-label="Ver mis playlists"><span class="playlist-list-icon" aria-hidden="true"></span>Mis playlists</button></li>
+            <li class="menu-lateral__link"><button type="button" data-action="playlist" aria-label="Crear playlist"><img src="./src/imagenes/Iconos/add-box-blanco.svg" alt="">Crear Playlist</button></li>
+            <li class="menu-lateral__link"><button type="button" data-action="library" aria-label="Ver podcasts guardados"><img src="./src/imagenes/Iconos/stars-blanco.svg" alt="">Podcasts guardados</button></li>
         </ul>
     </aside>
-    <main class="principal container">
-        <a href="../../proyectos.html" class="main_volver_a_proyectos">Ver proyectos</a>
-        <section class="seccion seccion-horizontal">
-            <h2 class="seccion__titulo">Reproducidos recientemente</h2>
-            <ul class="seccion__tarjetas">
-                    <li>
-                         <a class="tarjeta" href="#">
-                            <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_amarillo.png" alt="Hipsters Fuera de Control">
-                            <h3 class="tarjeta__titulo">Hipsters Fuera de Control</h3>
-                            <div class="tarjeta__player"></div>
-                            <button class="tarjeta__boton" aria-label="Play Podcast"><img src="./src/imagenes/Iconos/boton-play.svg" alt="Icono de Play"></button>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="tarjeta" href="#"><img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_rojo.png" alt="Layers Punto Tech">
-                            <h3 class="tarjeta__titulo">Layers Punto Tech</h3>
-                            <div class="tarjeta__player"></div>
-                            <button class="tarjeta__boton" aria-label="Play Podcast"><img src="./src/imagenes/Iconos/boton-play.svg" alt="Icono de Play"></button>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="tarjeta" href="#">
-                            <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_verde_fuerte.png" alt="Scuba Punto Dev">
-                            <h3 class="tarjeta__titulo">Scuba Punto Dev</h3>
-                            <div class="tarjeta__player"></div>
-                            <button class="tarjeta__boton" aria-label="Play Podcast"><img src="./src/imagenes/Iconos/boton-play.svg" alt="Icono de Play"></button>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="tarjeta" href="#">
-                            <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_azul.png" alt="Like a Boss">
-                            <h3 class="tarjeta__titulo">Like a Boss</h3>
-                            <div class="tarjeta__player"></div>
-                            <button class="tarjeta__boton" aria-label="Play Podcast"><img src="./src/imagenes/Iconos/boton-play.svg" alt="Icono de Play"></button>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="tarjeta" href="#">
-                            <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_amarillo.png" alt="Carreira sem fronteiras">
-                            <h3 class="tarjeta__titulo">Carrera sin fronteras</h3>
-                            <div class="tarjeta__player"></div>
-                            <button class="tarjeta__boton" aria-label="Play Podcast"><img src="./src/imagenes/Iconos/boton-play.svg" alt="Icono de Play"></button>
-                        </a>
-                    </li>
-                
-                    <li>
-                        <a class="tarjeta" href="#">
-                            <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_rojo.png" alt="Dev Sin Fronteras">
-                            <h3 class="tarjeta__titulo">Dev sin Fronteras</h3>
-                            <div class="tarjeta__player"></div>
-                            <button class="tarjeta__boton" aria-label="Play Podcast"><img src="./src/imagenes/Iconos/boton-play.svg" alt="Icono de Play"></button>
-                        </a>
-                    </li>
+    <main class="principal container" id="contenido">
+        <div class="home-intro">
+            <div class="home-intro__copy">
+                <p class="home-intro__eyebrow">FAKE MUSIC · PODCASTS PARA CADA MOMENTO</p>
+                <h1>Una buena escucha cambia el día.</h1>
+                <p class="home-intro__description">Explora historias, ideas y conversaciones. Guarda tus episodios favoritos para volver cuando quieras.</p>
+            </div>
+            <div class="main-actions">
+                <button type="button" class="main_crear_playlist" data-action="playlist">＋ Crear playlist</button>
+                <a href="../../proyectos.html" class="main_volver_a_proyectos">Ver proyectos <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <section class="seccion seccion-horizontal" aria-labelledby="recent-title">
+            <h2 class="seccion__titulo" id="recent-title">Reproducidos recientemente</h2>
+            <ul class="seccion__tarjetas" tabindex="0" aria-label="Podcasts reproducidos recientemente">
+                <li>
+                    <a class="tarjeta" href="#reproductor">
+                        <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_amarillo.png" alt="">
+                        <h3 class="tarjeta__titulo">Hipsters Fuera de Control</h3>
+                        <div class="tarjeta__player" aria-hidden="true"></div>
+                    </a>
+                    <button type="button" class="tarjeta__boton" aria-label="Reproducir Hipsters Fuera de Control"><img src="./src/imagenes/Iconos/boton-play.svg" alt=""></button>
+                </li>
+                <li>
+                    <a class="tarjeta" href="#reproductor">
+                        <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_rojo.png" alt="">
+                        <h3 class="tarjeta__titulo">Layers Punto Tech</h3>
+                        <div class="tarjeta__player" aria-hidden="true"></div>
+                    </a>
+                    <button type="button" class="tarjeta__boton" aria-label="Reproducir Layers Punto Tech"><img src="./src/imagenes/Iconos/boton-play.svg" alt=""></button>
+                </li>
+                <li>
+                    <a class="tarjeta" href="#reproductor">
+                        <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_verde_fuerte.png" alt="">
+                        <h3 class="tarjeta__titulo">Scuba Punto Dev</h3>
+                        <div class="tarjeta__player" aria-hidden="true"></div>
+                    </a>
+                    <button type="button" class="tarjeta__boton" aria-label="Reproducir Scuba Punto Dev"><img src="./src/imagenes/Iconos/boton-play.svg" alt=""></button>
+                </li>
+                <li>
+                    <a class="tarjeta" href="#reproductor">
+                        <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_azul.png" alt="">
+                        <h3 class="tarjeta__titulo">Like a Boss</h3>
+                        <div class="tarjeta__player" aria-hidden="true"></div>
+                    </a>
+                    <button type="button" class="tarjeta__boton" aria-label="Reproducir Like a Boss"><img src="./src/imagenes/Iconos/boton-play.svg" alt=""></button>
+                </li>
+                <li>
+                    <a class="tarjeta" href="#reproductor">
+                        <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_amarillo.png" alt="">
+                        <h3 class="tarjeta__titulo">Carrera sin fronteras</h3>
+                        <div class="tarjeta__player" aria-hidden="true"></div>
+                    </a>
+                    <button type="button" class="tarjeta__boton" aria-label="Reproducir Carrera sin fronteras"><img src="./src/imagenes/Iconos/boton-play.svg" alt=""></button>
+                </li>
+                <li>
+                    <a class="tarjeta" href="#reproductor">
+                        <img class="tarjeta__imagen" src="./src/imagenes/Imagens/Discos/Disco_rojo.png" alt="">
+                        <h3 class="tarjeta__titulo">Dev sin Fronteras</h3>
+                        <div class="tarjeta__player" aria-hidden="true"></div>
+                    </a>
+                    <button type="button" class="tarjeta__boton" aria-label="Reproducir Dev sin Fronteras"><img src="./src/imagenes/Iconos/boton-play.svg" alt=""></button>
+                </li>
             </ul>
         </section>
-        <section class="seccion seccion-vertical">
-            <h2 class="seccion__titulo">Hipsters Punto Tech</h2>
-            <a class="seccion__link" href="#" aria-label="Clique aqui para ver mas sobre Hipsters Punto Tech">Ver más</a>
-            <ul class="seccion__tarjetas">
+        <section class="seccion seccion-vertical" aria-labelledby="hipsters-title">
+            <h2 class="seccion__titulo" id="hipsters-title">Hipsters Punto Tech</h2>
+            <button type="button" class="seccion__link" data-action="scroll-shelf" aria-label="Ver más episodios de Hipsters Punto Tech">Ver más</button>
+            <ul class="seccion__tarjetas" tabindex="0" aria-label="Episodios de Hipsters Punto Tech">
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/fichero-de-datos/Inventado_fichero_de_datos_azul.png" alt="Hipsters Punto Tech - TechGuide: Storytelling con datos">
                         <h3 class="tarjeta__titulo">TechGuide: Storytelling  con datos</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/fichero-de-datos/Inventado_fichero_de_datos_gris.png" alt="Hipsters Punto Tech - Estrategias de Pruebas y Dev Leaders">
                         <h3 class="tarjeta__titulo">Estrategias de Pruebas y Dev Leaders</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/fichero-de-datos/Inventado_fichero_de_datos_morado.png" alt="Hipsters Punto Tech - NVIDIA, IA, comunidades y Dev Leaders">
                         <h3 class="tarjeta__titulo">NVIDIA, IA, comunidades y Dev Leaders</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/fichero-de-datos/Inventado_fichero_de_datos_azul.png" alt="Hipsters Punto Tech - Innovación en la nube y Dev Leaders">
                         <h3 class="tarjeta__titulo">Innovación en la nube y Dev Leaders</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/fichero-de-datos/Inventado_fichero_de_datos_morado.png" alt="Hipsters Punto Tech - Fundamentos de Ciberseguridad">
                         <h3 class="tarjeta__titulo">Fundamentos de Ciberseguridad</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
                     </a>
                 </li>  
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/fichero-de-datos/Inventado_fichero_de_datos_gris.png" alt="Hipsters Punto Tech - ChatGPT en todas las carreras">
                         <h3 class="tarjeta__titulo">ChatGPT en todas las carreras</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
@@ -143,47 +159,47 @@
                 </li>
             </ul>
         </section>
-        <section class="seccion seccion-vertical">
-            <h2 class="seccion__titulo">Indicados para ti</h2>
-            <a class="seccion__link" href="#" aria-label="Clique aqui para ver mas sobre indicados para ti">Ver más</a>
-            <ul class="seccion__tarjetas">
+        <section class="seccion seccion-vertical" aria-labelledby="recommended-title">
+            <h2 class="seccion__titulo" id="recommended-title">Indicados para ti</h2>
+            <button type="button" class="seccion__link" data-action="scroll-shelf" aria-label="Ver más episodios recomendados">Ver más</button>
+            <ul class="seccion__tarjetas" tabindex="0" aria-label="Episodios recomendados para ti">
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/dev-sin-fronteras/dev-fake-music-especial.png" alt="Hipsters Punto Tech - Caso Farfetch: Front-End">
                         <h3 class="tarjeta__titulo">Caso Farfetch: Front-End</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/dev-sin-fronteras/dev-sin-fronteras-90.png" alt="Hipsters Punto Tech - Inteligencia Artificial Aplicada">
                         <h3 class="tarjeta__titulo">Inteligencia Artificial Aplicada</h3>
                         <h4 class="tarjeta__subtitulo">Hipsters Punto Tech</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/dev-sin-fronteras/dev-sin-fronteras-92.png" alt="Scuba Punto Dev - De secretaria a programadora: Leticia Lima">
                         <h3 class="tarjeta__titulo">De secretaria a programadora: Leticia Lima</h3>
                         <h4 class="tarjeta__subtitulo">Scuba Punto Dev</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/dev-sin-fronteras/dev-sin-fronteras-94.png" alt="Layers Punto Tech - UX vs UI">
                         <h3 class="tarjeta__titulo">UX vs UI</h3>
                         <h4 class="tarjeta__subtitulo">Layers Punto Tech</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/dev-sin-fronteras/dev-sin-fronteras-96.png" alt="Dev sin Fronteras - DevRel">
                         <h3 class="tarjeta__titulo">DevRel</h3>
                         <h4 class="tarjeta__subtitulo">Dev sin Fronteras</h4>
                     </a>
                 </li>
                 <li class="tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/dev-sin-fronteras/dev-sin-fronteras-100.png" alt="Layers Punto Tech - Actualizaciones Figma 2023">
                         <h3 class="tarjeta__titulo">Actualizaciones Figma 2023</h3>
                         <h4 class="tarjeta__subtitulo">Layers Punto Tech</h4>
@@ -191,47 +207,47 @@
                 </li> 
             </ul>
         </section>
-        <section class="seccion seccion-vertical">
-            <h2 class="seccion__titulo">Dev sin Fronteiras</h2>
-            <a class="seccion__link" href="#" aria-label="Clique aqui para ver mas sobre Dev sin Fronteras">Ver más</a>
-            <ul class="seccion__tarjetas">
+        <section class="seccion seccion-vertical" aria-labelledby="dev-title">
+            <h2 class="seccion__titulo" id="dev-title">Dev sin Fronteras</h2>
+            <button type="button" class="seccion__link" data-action="scroll-shelf" aria-label="Ver más episodios de Dev sin Fronteras">Ver más</button>
+            <ul class="seccion__tarjetas" tabindex="0" aria-label="Episodios de Dev sin Fronteras">
                 <li class="seccion__tarjeta tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/indicados-para-ti/Caso-Farfetch-Front-End.png" alt="Dev sin Fronteras - DevRel">
                         <h3 class="tarjeta__titulo">DevRel</h3>
                         <h4 class="tarjeta__subtitulo">Dev sin Fronteras</h4>
                     </a>
                 </li>
                 <li class="seccion__tarjeta tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/indicados-para-ti/DevRel.png" alt="Dev sin Fronteras - Desarrollador Java en Granada">
                         <h3 class="tarjeta__titulo">Desarrollador Java en Granada</h3>
                         <h4 class="tarjeta__subtitulo">Dev sin Fronteras</h4>
                     </a>
                 </li>
                 <li class="seccion__tarjeta tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/indicados-para-ti/Inteligencia-Artificial-Aplicada.png" alt="Dev sin Fronteras - Ingeniero de Pruebas en Apple, Singapur">
                         <h3 class="tarjeta__titulo">Ingeniero de Pruebas en Apple, Singapur</h3>
                         <h4 class="tarjeta__subtitulo">Dev sin Fronteras</h4>
                     </a>
                 </li>
                 <li class="seccion__tarjeta tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/indicados-para-ti/De-secretaria-a-programadora-Leticia_Lima.png" alt="Dev sin Fronteras - Líder de QA en la Ciudad de Guatemala">
                         <h3 class="tarjeta__titulo">Líder de QA en la Ciudad de Guatemala</h3>
                         <h4 class="tarjeta__subtitulo">Dev sin Fronteras</h4>
                     </a>
                 </li>
                 <li class="seccion__tarjeta tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/indicados-para-ti/DevRel.png" alt="Dev sin Fronteras - Administrador de Cloud en Cracovia">
                         <h3 class="tarjeta__titulo">Administrador de Cloud en Cracovia</h3>
                         <h4 class="tarjeta__subtitulo">Dev sin Fronteras</h4>
                     </a>
                 </li>
                 <li class="seccion__tarjeta tarjeta">
-                    <a href="#">
+                    <a href="#reproductor">
                         <img class="tarjeta__imagen" src="./src/imagenes/Imagens/indicados-para-ti/Actualizaciones-Figma-2023.png" alt="Dev sin Fronteras - Ingeniero de software en Tokio, Japón">
                         <h3 class="tarjeta__titulo">Ingeniero de software en Tokio, Japón</h3>
                         <h4 class="tarjeta__subtitulo">Dev sin Fronteras</h4>
@@ -241,13 +257,25 @@
         </section>
     </main>
 
-    <div class="navbar">
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <a class="site-footer__brand" href="#inicio" aria-label="Fake Music, volver al inicio">
+                <img src="./src/imagenes/Logos/Fake_music.svg" alt="Fake Music">
+            </a>
+            <p>Descubre podcasts para acompañar cada momento.</p>
+            <a class="site-footer__projects" href="../../proyectos.html">Ver más proyectos <span aria-hidden="true">→</span></a>
+        </div>
+    </footer>
+
+    <nav class="navbar" aria-label="Navegación móvil">
         <ul class="navbar__items">
-            <li class="navbar__item navbar__item--home"><form action="."><button aria-label="Boton acceso Home"><img src="./src/imagenes/Iconos/home-blanco.svg" alt="Logo do Boton acceso Home">Home</button></form></li>
-            <li class="navbar__item navbar__item--busca"><form action="."><button aria-label="Boton acceso campo de busqueda"><img src="./src/imagenes/Iconos/search-blanco.svg" alt="Logo do Boton acceso campo de busqueda">Busca</button></form></li>
-            <li class="navbar__item navbar__item--biblioteca"><form action="."><button aria-label="Boton acceso su biblioteca"><img src="./src/imagenes/Iconos/bookmark-blanco.svg" alt="Logo do Boton acceso su biblioteca">Su Biblioteca</button></form></li>
+            <li class="navbar__item navbar__item--home"><button type="button" data-action="home" aria-current="page" aria-label="Ir al inicio"><img src="./src/imagenes/Iconos/home-blanco.svg" alt="">Home</button></li>
+            <li class="navbar__item navbar__item--busca"><button type="button" data-action="search" aria-label="Buscar podcasts"><img src="./src/imagenes/Iconos/search-blanco.svg" alt="">Busca</button></li>
+            <li class="navbar__item navbar__item--playlists"><button type="button" data-action="my-playlists" aria-label="Ver mis playlists"><span class="playlist-list-icon" aria-hidden="true"></span>Playlists</button></li>
+            <li class="navbar__item navbar__item--biblioteca"><button type="button" data-action="library" aria-label="Ver biblioteca"><img src="./src/imagenes/Iconos/bookmark-blanco.svg" alt="">Su Biblioteca</button></li>
         </ul>
-    </div>
+    </nav>
+    <script src="./src/js/interacciones.js" defer></script>
 </body>
 
 </html>

@@ -1,9 +1,14 @@
 @media only screen and (max-width: 1023px) {
+    body {
+        grid-template-areas: "header" "main" "footer";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
     .menu-lateral,
     .rodape,
     .cabecera__boton,
     .seccion-horizontal .tarjeta__subtitulo,
-    .seccion-horizontal .tarjeta__boton,
     .seccion-horizontal .tarjeta__player,
     .seccion-vertical .seccion__link {
         display: none;
@@ -16,6 +21,7 @@
 
     .cabecera{
         justify-self: center;
+        width: 100%;
     }
     
     .navbar {
@@ -40,9 +46,16 @@
         padding: 0;
     }
 
+    .site-footer { margin-bottom: 4.5rem; }
+    .site-footer__inner { width: calc(100% - 2rem); }
+    .seccion-horizontal .seccion__tarjetas { grid-auto-columns: minmax(15.5rem, 82vw); }
+    .seccion-horizontal .tarjeta__boton { width: 2.25rem; height: 2.25rem; }
+
 }
 
 @media only screen and (min-width: 1024px) and (max-width: 1399px) {
+
+    .main_crear_playlist { display: none; }
 
     .container {
         padding-left: 1.25rem;
@@ -82,6 +95,8 @@
 }
 
 @media only screen and (min-width: 1400px) {
+
+    .main_crear_playlist { display: none; }
 
     .navbar,
     .cabecera__logo {

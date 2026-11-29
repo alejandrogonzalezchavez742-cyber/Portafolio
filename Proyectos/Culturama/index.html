@@ -1,278 +1,155 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Culturama</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Work+Sans&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css"
-        integrity="sha512-NmLkDIU1C/C88wi324HBc+S2kLhi08PN5GDeUVVVC/BVt/9Izdsc9SVeVfA1UZbY3sHUlDSyRXhCzHfr6hmPPw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171714">
+    <meta name="description" content="Encuentra eventos culturales en São Paulo y guarda tus favoritos en Culturama.">
+    <title>Culturama | Cultura para vivir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="./assets/img/Favicon2.png" type="image/x-icon">
     <link rel="stylesheet" href="./assets/style/style.css">
-    <link rel="stylesheet" href="./assets/style/flex.css">
-    <link rel="stylesheet" href="./assets/style/grid.css">
 </head>
-
 <body>
-    <header>
-        <nav>
-            <ul class="menu">
-                <li class="menu__item">
-                    <h1 class="menu__titulo"></h1>
-                </li>
-                <li class="menu__item"><a href="#" class="">Cronograma</a></li>
-                <li class="menu__item"> <a href="#">Categorías</a></li>
-                <li class="menu__item"><a href="#">Tu ubicación</a></li>
-
-                <li class="menu__item menu__buscar">
-                    <label class="menu__label" for="buscar"><input class="menu__input" type="search" name=""
-                            placeholder="¿Qué buscas?" id="buscar"></label>
-                </li>
-            </ul>
-        </nav>
+    <header class="site-header" id="inicio">
+        <div class="site-header__inner">
+            <a class="brand" href="#inicio" aria-label="Culturama, ir al inicio">
+                <img src="./assets/img/logo-blanco-menor.png" alt="Culturama">
+            </a>
+            <form class="search-form header-search" id="event-search-form" role="search">
+                <label class="visually-hidden" for="event-search">Buscar eventos</label>
+                <div class="search-field">
+                    <input id="event-search" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar eventos, categorías o lugares" aria-describedby="search-help">
+                    <button id="clear-search" type="button" aria-label="Borrar búsqueda" hidden>×</button>
+                </div>
+                <span class="visually-hidden" id="search-help">La búsqueda encuentra eventos por nombre, categoría, fecha o lugar.</span>
+            </form>
+            <nav class="site-nav" aria-label="Navegación principal">
+                <a href="#explorar">Explorar</a>
+                <a href="#eventos">Eventos</a>
+                <a href="#mi-agenda">Mi agenda</a>
+            </nav>
+        </div>
     </header>
 
-    <main class="principal">
-
-        <section class="banner">
-            <img src="./assets/img/banner1.png" alt="Banner color amarillo">
-            <img src="./assets/img/banner2.png" alt="Banner color lila">
-            <img src="./assets/img/banner3.png" alt="Banner color verde">
-            <img src="./assets/img/banner4.png" alt="Banner color naranja">
+    <main>
+        <section class="hero-gallery" aria-label="Una muestra de la oferta cultural">
+            <img class="hero-gallery__main" src="./assets/img/banner1.png" alt="Bailarinas en una presentación de danza">
+            <img src="./assets/img/banner2.png" alt="Textura artística en tonos lilas">
+            <img class="hero-gallery__tall" src="./assets/img/banner4.png" alt="Artista en un escenario de teatro">
+            <img src="./assets/img/banner3.png" alt="Silueta en una obra de arte visual">
         </section>
 
-        <section class="categorias">
-            <h2 class="categorias__titulo">Categorías</h2>
-            <ul class="categorias__lista">
-                <li class="categorias__item">Shows</li>
-                <li class="categorias__item">Teatro</li>
-                <li class="categorias__item">festivales</li>
-                <li class="categorias__item">Cine</li>
-                <li class="categorias__item">Arte</li>
-                <li class="categorias__item">Fotografía</li>
-                <li class="categorias__item">Tecnología</li>
-                <li class="categorias__item">Design</li>
-            </ul>
-            <div class="categorias__destaques">
-                <div class="destaques">
-                    <h3 class="destaques__titulo">Destaques:</h3>
-                    <div class="destaques__barra"></div>
+        <div class="page-content">
+            <section class="explore-section" aria-labelledby="explore-title">
+                <div class="section-intro">
                     <div>
-                        <img src="./assets/img/icono-flecha-volver.png">
-                        <img src="./assets/img/icono-flecha-avanzar.png">
+                        <p class="eyebrow">AGENDA CULTURAL · SÃO PAULO</p>
+                        <h1 id="explore-title">Encuentra tu próximo plan</h1>
+                        <p class="section-intro__copy">Busca por evento, categoría o lugar y descubre algo nuevo.</p>
                     </div>
                 </div>
-            </div>
-            <div class="categorias__imagen"></div>
-        </section>
 
-        <section class="eventos">
-            <h2 class="eventos__titulo">Próximos eventos</h2>
-            <ul class="eventos__lista">
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-1.png" alt="Velas sobre fondo negro.">
-                    <h3>Festival de las Linternas</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-2.png" alt="Personas en una fiesta">
-                    <h3>Fiesta Latina</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-3.png" alt="Sala de Cine">
-                    <h3>Festival de Cine</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-4.png" alt="Carrera en bicicleta">
-                    <h3>Carrera por la salud</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-5.png" alt="Pikachu gigante">
-                    <h3>Feria de Animes</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-6.png" alt="Show al aire libre">
-                    <h3>Festival Multicolores</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-7.png" alt="Festival de globos">
-                    <h3>Día de Vuelo en Globo</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__item">
-                    <img src="./assets/img/evento-8.png" alt="Sala de Cine">
-                    <h3>Jueves 3D</h3>
-                    <h4>14/08/22</h4>
-                    <h5>São Paulo | SP</h5>
-                    <button>Ver</button>
-                </li>
-                <li class="eventos__boton"><button>Ver más</button></li>
-            </ul>
-        </section>
-        <section class="agenda">
-            <h2 class="agenda__titulo">¡Apúntalo en tu calendario!</h2>
-            <ul class="agenda__lista">
-                <li class="agenda__item">
-                    <img src="./assets/img/agenda-1.png" alt="Sala de Cine">
-                    <div class="agenda__informacion">
-                        <h3>agosto</h3>
-                        <h4>08 (viernes)</h4>
-                        <h5>20:30</h5>
+            </section>
+
+            <section class="featured-section" id="featured-section" aria-labelledby="featured-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PARA EMPEZAR</p>
+                        <h2 id="featured-heading">Destacado para ti</h2>
                     </div>
-                    <div class="agenda__atraccion">
-                        <h6>Jueves 3D</h6>
-                        <button>Notifícame</button>
+                    <div class="carousel-controls" aria-label="Controles de destacados">
+                        <span class="carousel-count" id="highlight-count" aria-live="polite">01 / 03</span>
+                        <button class="icon-button" type="button" data-highlight-step="-1" aria-label="Ver destacado anterior">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+                        </button>
+                        <button class="icon-button" type="button" data-highlight-step="1" aria-label="Ver siguiente destacado">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg>
+                        </button>
                     </div>
-                </li>
-                <li class="agenda__item">
-                    <img src="./assets/img/agenda-2.png" alt="Sala de Cine">
-                    <div class="agenda__informacion">
-                        <h3>agosto</h3>
-                        <h4>08 (viernes)</h4>
-                        <h5>20:30</h5>
+                </div>
+                <article class="featured-card" id="featured-card">
+                    <img class="featured-card__image" id="highlight-image" src="./assets/img/evento-1.png" alt="Festival de las Linternas">
+                    <div class="featured-card__shade" aria-hidden="true"></div>
+                    <div class="featured-card__content">
+                        <span class="category-tag" id="highlight-category">Festivales</span>
+                        <h3 id="highlight-title">Festival de las Linternas</h3>
+                        <p id="highlight-description">Una noche de luz y cultura para compartir en São Paulo.</p>
+                        <button class="button button--accent" id="highlight-view" type="button">Ver evento</button>
                     </div>
-                    <div class="agenda__atraccion">
-                        <h6>Festival de Cine</h6>
-                        <button>Notifícame</button>
+                </article>
+            </section>
+
+            <section class="category-section" id="explorar" aria-labelledby="categories-title">
+                <div class="category-toolbar" aria-labelledby="categories-title">
+                    <div class="category-toolbar__heading">
+                        <h2 id="categories-title">Explora por categoría</h2>
+                        <button class="text-button" id="clear-filters" type="button" hidden>Limpiar filtros</button>
                     </div>
-                </li>
-                <li class="agenda__item">
-                    <img src="./assets/img/agenda-3.png" alt="Festival de globos">
-                    <div class="agenda__informacion">
-                        <h3>agosto</h3>
-                        <h4>08 (viernes)</h4>
-                        <h5>20:30</h5>
+                    <div class="category-list" id="category-list" role="group" aria-label="Filtrar eventos por categoría"></div>
+                </div>
+                <p class="filter-status visually-hidden" id="filter-status" aria-live="polite" hidden></p>
+            </section>
+
+            <section class="events-section" id="eventos" aria-labelledby="events-title">
+                <div class="section-heading section-heading--events">
+                    <div>
+                        <p class="eyebrow">PLANES QUE VIENEN</p>
+                        <h2 id="events-title">Próximos eventos</h2>
                     </div>
-                    <div class="agenda__atraccion">
-                        <h6>Día de Vuelo en Globo</h6>
-                        <button>Notifícame</button>
+                    <p class="events-count" id="events-count" aria-live="polite"></p>
+                </div>
+                <div class="empty-state" id="empty-state" hidden>
+                    <span class="empty-state__icon" aria-hidden="true">⌕</span>
+                    <h3>No encontramos eventos</h3>
+                    <p>Prueba con otra búsqueda o limpia los filtros para ver todos los planes.</p>
+                    <button class="button button--dark" type="button" data-clear-filters>Limpiar filtros</button>
+                </div>
+                <ul class="event-grid" id="event-list" aria-live="polite"></ul>
+                <button class="button button--outline load-more" id="load-more-events" type="button">Ver más eventos</button>
+            </section>
+
+            <section class="agenda-section" id="mi-agenda" aria-labelledby="agenda-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">TUS FAVORITOS</p>
+                        <h2 id="agenda-title">Mi agenda</h2>
                     </div>
-                </li>
-                <li class="agenda__item">
-                    <img src="./assets/img/agenda-4.png" alt="Cantante de rock">
-                    <div class="agenda__informacion">
-                        <h3>agosto</h3>
-                        <h4>08 (viernes)</h4>
-                        <h5>20:30</h5>
-                    </div>
-                    <div class="agenda__atraccion">
-                        <h6>Hard Rockers</h6>
-                        <button>Notifícame</button>
-                    </div>
-                </li>
-                <li class="agenda__item">
-                    <img src="./assets/img/agenda-5.png" alt="Bailarinas en el escenario">
-                    <div class="agenda__informacion">
-                        <h3>agosto</h3>
-                        <h4>08 (viernes)</h4>
-                        <h5>20:30</h5>
-                    </div>
-                    <div class="agenda__atraccion">
-                        <h6>Ballet Municipal</h6>
-                        <button>Notifícame</button>
-                    </div>
-                </li>
-                <li class="agenda__item">
-                    <img src="./assets/img/agenda-6.png" alt="Show al aire libre">
-                    <div class="agenda__informacion">
-                        <h3>agosto</h3>
-                        <h4>08 (viernes)</h4>
-                        <h5>20:30</h5>
-                    </div>
-                    <div class="agenda__atraccion">
-                        <h6>Festival Multicolores</h6>
-                        <button>Notifícame</button>
-                    </div>
-                </li>
-                <li class="agenda__boton"><button>Ver más</button></li>
-            </ul>
-        </section>
+                    <p class="agenda-count" id="agenda-count"></p>
+                </div>
+                <div class="agenda-empty" id="agenda-empty">
+                    <p>Guarda un evento con «Ver detalles» y aparecerá aquí.</p>
+                    <a class="text-link" href="#eventos">Explorar próximos eventos <span aria-hidden="true">→</span></a>
+                </div>
+                <ul class="agenda-list" id="agenda-list"></ul>
+            </section>
+        </div>
     </main>
-    <footer class="rodapie">
-        <ul class="rodapie__lista">
-            <li>
-                <h3 class="rodapie__titulo">Buscar eventos</h3>
-            </li>
-            <li>Esta semana</li>
-            <li>Este fin de semana</li>
-            <li>Este mes</li>
-            <li>Este trimestre</li>
-        </ul>
-        <ul class="rodapie__lista">
-            <li>
-                <h3 class="rodapie__titulo">Ciudades</h3>
-            </li>
-            <li>São Paulo</li>
-            <li>Rio de Janeiro</li>
-            <li>Porto Alegre</li>
-            <li>Salvador</li>
-        </ul>
-        <ul class="rodapie__lista">
-            <li>
-                <h3 class="rodapie__titulo">Categorías</h3>
-            </li>
-            <li>Shows</li>
-            <li>Arte</li>
-            <li>Teatro</li>
-            <li>Fotografía</li>
-            <li>festivales</li>
-            <li>Design</li>
-            <li>Cine</li>
-            <li>Tecnología</li>
-        </ul>
-        <ul class="rodapie__lista">
-            <li>
-                <h3 class="rodapie__titulo">Sobre nosotros</h3>
-            </li>
-            <li>Carrerass</li>
-            <li>Historia</li>
-            <li>Contacto</li>
-            <li>Ubicación</li>
-        </ul>
-        <ul class="rodapie__lista">
-            <li>
-                <h3 class="rodapie__titulo">Anuncia tu evento</h3>
-            </li>
-            <li>Música y Fiestas</li>
-            <li>Cursos y workshops</li>
-            <li>Deportivo</li>
-            <li>Congreso</li>
-            <li>Religioso</li>
-            <li>Online</li>
-        </ul>
-        <div class="rodapie__logo">
-            <h4></h4>
-            <p>Desarrollado por Alura.</p>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <a class="brand brand--footer" href="#inicio" aria-label="Culturama, volver al inicio">
+                <img src="./assets/img/logo-blanco-menor.png" alt="Culturama">
+            </a>
+            <p>La cultura se vive mejor cuando se comparte.</p>
+            <a href="../../proyectos.html">Ver más proyectos <span aria-hidden="true">→</span></a>
         </div>
     </footer>
-    <a href="../../proyectos.html" class="app__button-float boton-flotante">
-        <span>Ver mas proyectos</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M8 5L16 12L8 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-    </a>
-</body>
 
+    <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title">
+        <button class="icon-button event-dialog__close" id="dialog-close" type="button" aria-label="Cerrar detalles">×</button>
+        <img class="event-dialog__image" id="dialog-image" alt="">
+        <div class="event-dialog__body">
+            <span class="category-tag category-tag--light" id="dialog-category"></span>
+            <h2 id="dialog-title"></h2>
+            <p class="event-dialog__meta" id="dialog-meta"></p>
+            <p id="dialog-description"></p>
+            <button class="button button--accent" id="dialog-save" type="button">Guardar en mi agenda</button>
+        </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./assets/js/demo.js" defer></script>
+</body>
 </html>

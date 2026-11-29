@@ -10,8 +10,29 @@
 
 .seccion-horizontal .seccion__tarjetas{
     display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(min(40%, 350px), 1fr));
-    gap:1.25rem;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(16rem, min(24vw, 22rem));
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 1rem;
+    padding-bottom: .5rem;
+    scroll-snap-type: x proximity;
+}
+
+.seccion-horizontal .seccion__tarjetas > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: .5rem;
+    background: var(--gris);
+    scroll-snap-align: start;
+}
+
+.seccion-horizontal .seccion__tarjetas > li > .tarjeta {
+    width: 100%;
+    flex: 1;
+    background: transparent;
 }
 
 .seccion-vertical{
@@ -25,14 +46,31 @@
     overflow-y:hidden;
     grid-column: 1/3;
     column-gap: 1.25rem;
+    padding-bottom: .5rem;
+    scroll-snap-type: x proximity;
 }
 
 
 .seccion-vertical .seccion__tarjetas .tarjeta a {
     display:flex;
     flex-direction:column;
-    height:100%;
+    height:auto;
+    flex: 1;
+}
+
+.seccion-vertical .seccion__tarjetas > .tarjeta {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    scroll-snap-align: start;
+}
+
+.seccion-vertical .seccion__tarjetas > .tarjeta > .card-actions {
+    margin-top: auto;
 }
 .seccion-vertical .seccion__tarjetas .tarjeta__titulo{
     flex-grow:1;
 }
+
+.seccion__link { padding: .45rem .7rem; border-radius: .4rem; color: var(--azul-neon); background: transparent; font: inherit; font-size: .88rem; }
+.seccion__link[hidden] { display: none; }

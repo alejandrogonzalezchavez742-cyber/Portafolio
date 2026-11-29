@@ -56,6 +56,9 @@
 
 }
 
+.eventos__lista--filtrada { justify-content: flex-start; }
+.eventos__lista--filtrada .eventos__boton { flex-basis: 100%; }
+
 
 /*desafío Aula 4*/
 .agenda__item {
@@ -90,36 +93,58 @@
 
 /* Desafío Aula 5 */
 
-@media(min-width: 1440px) {
+@media(min-width: 1024px) {
 
     .categorias {
         display: grid;
-        /* Stack list above highlights (destaques) so 'Categorías' stays on top */
+        /* Give categories and the featured event their own balanced panels */
         grid-template-areas:
-            "titulo titulo"
-            "lista lista"
-            "destaques destaques"
-            "imagen imagen";
-        row-gap: 1rem;
-        column-gap: 1.5rem;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto auto auto;
+            "categorias destacado";
+        column-gap: clamp(2.5rem, 4vw, 4rem);
+        grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+        grid-template-rows: auto;
 
     }
 
-    .categorias__titulo {
-        grid-area: titulo;
+    .categorias__panel {
+        grid-area: categorias;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 1.5rem;
+        border: 1px solid #edeae2;
+        border-radius: 8px;
+        background: #f4f1e9;
     }
 
-    .categorias__lista {
-        grid-area: lista;
+    .categorias .categorias__panel > ul.categorias__lista {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .75rem;
+        height: auto;
+        min-height: 0;
     }
 
-    .categorias__destaques {
-        grid-area: destaques;
-    }
+    .categorias__item { min-width: 0; }
+    .categorias__item button { min-height: 56px; padding: .65rem .3rem; font-size: .78rem; }
+
+    .destacados__panel { grid-area: destacado; min-width: 0; }
+    .categorias__destaques { margin-bottom: .85rem; }
+
+    .destaques { padding: 0; }
+    .destaques__encabezado { min-width: max-content; flex: 0 0 auto; }
+    .destaques__controles { flex: 0 0 auto; white-space: nowrap; }
+    .destaques__controles span { flex: 0 0 auto; white-space: nowrap; }
+    .destaques__barra { width: auto; min-width: 1rem; }
 
     .categorias__imagen {
-        grid-area: imagen;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+        height: auto;
+        margin-bottom: 0;
+        background-position: center;
     }
+
+    .categorias { margin-bottom: 1.5rem; }
 }

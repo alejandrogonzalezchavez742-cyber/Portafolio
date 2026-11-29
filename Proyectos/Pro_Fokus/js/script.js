@@ -14,7 +14,7 @@ const tiempoEnPantalla = document.querySelector('#timer');
 const musica = new Audio('./sonidos/luna-rise-part-one.mp3');
 const audioPlay = new Audio('./sonidos/play.wav');
 const audioPausa = new Audio('./sonidos/pause.mp3');
-const audioTiempoFinalizado = new Audio('./sonidos/beep.mp3');
+const audioTiempoFinalizado = new Audio('./sonidos/tiempo-finalizado.wav');
 let tiempoTranscurridoEnSegundos = 5;
 let idIntervalo = null;
 musica.loop = true;
@@ -71,8 +71,8 @@ function cambiarContexto(contexto) {
 }
 const cuentaRegresiva = () => {
     if (tiempoTranscurridoEnSegundos <= 0) {
-        audioTiempoFinalizado.play();
-        alert('¡Tiempo finalizado!');
+        audioTiempoFinalizado.currentTime = 0;
+        audioTiempoFinalizado.play().catch(() => {});
         const enfoqueActivo = html.getAttribute("data-contexto") == "enfoque";
         if (enfoqueActivo) {
             //Broadcast event 
