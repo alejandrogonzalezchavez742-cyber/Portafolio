@@ -7,7 +7,6 @@
   let activeCard = null;
   let pendingTrack = null;
   let libraryOnly = false;
-  let currentView = 'home';
   let activePlaylist = playlists[0] || null;
   let playing = false;
   let seconds = 0;
@@ -45,18 +44,20 @@
   playlistPicker.setAttribute('aria-labelledby', 'playlist-picker-title');
   playlistPicker.innerHTML = `<form id="playlist-picker-form"><h2 id="playlist-picker-title">Guardar en una playlist</h2><p id="playlist-picker-track"></p><div class="playlist-picker__options" id="playlist-picker-options"></div><div class="playlist-dialog__actions"><button type="button" data-action="cancel-picker">Cancelar</button><button type="button" data-action="create-from-picker">＋ Nueva playlist</button><button type="submit" id="playlist-picker-submit">Agregar episodio</button></div></form>`;
   document.body.append(playlistPicker);
-  const playlistNav = document.createElement('div');
-  playlistNav.className = 'playlist-nav';
-  playlistNav.innerHTML = '<span>Mis playlists</span><ul aria-label="Tus playlists"></ul>';
-  const playlistList = playlistNav.querySelector('ul');
-  document.querySelector('.home-intro').after(playlistNav);
+  const deletePlaylistDialog = document.createElement('dialog');
+  deletePlaylistDialog.className = 'playlist-dialog';
+  deletePlaylistDialog.setAttribute('aria-labelledby', 'delete-playlist-title');
+  deletePlaylistDialog.setAttribute('aria-describedby', 'delete-playlist-copy');
+  deletePlaylistDialog.innerHTML = '<form method="dialog"><h2 id="delete-playlist-title">Eliminar playlist</h2><p id="delete-playlist-copy"></p><div class="playlist-dialog__actions"><button type="submit" value="cancel">Cancelar</button><button type="submit" class="playlist-dialog__confirm-delete" value="confirm">Eliminar playlist</button></div></form>';
+  document.body.append(deletePlaylistDialog);
+  let pendingPlaylistDeletion = null;
   const emptyState = document.createElement('section');
   emptyState.className = 'music-empty-state';
   emptyState.setAttribute('role', 'status');
   emptyState.setAttribute('aria-live', 'polite');
   emptyState.hidden = true;
   emptyState.innerHTML = '<h2 id="music-empty-title"></h2><p id="music-empty-copy"></p><button type="button" id="music-empty-action" data-action="clear-filters">Limpiar filtros</button>';
-  playlistNav.after(emptyState);
+  document.querySelector('.home-intro').after(emptyState);
   const playlistView = document.createElement('section');
   playlistView.className = 'playlist-view';
   playlistView.hidden = true;
@@ -133,7 +134,6 @@
     });
   }
   function setPageView(view) {
-    currentView = view;
     const showingPlaylists = view === 'playlists';
     playlistView.hidden = !showingPlaylists;
     document.querySelector('.principal').classList.toggle('principal--playlists', showingPlaylists);
@@ -198,7 +198,17 @@
     title.textContent = selected.name;
     const count = document.createElement('p');
     count.textContent = `${selected.tracks.length} ${selected.tracks.length === 1 ? 'episodio guardado' : 'episodios guardados'}`;
-    heading.append(title, count);
+    const actions = document.createElement('div');
+    actions.className = 'playlist-detail__actions';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'playlist-detail__delete';
+    remove.dataset.action = 'delete-playlist';
+    remove.dataset.playlist = selected.name;
+    remove.setAttribute('aria-label', `Eliminar playlist ${selected.name}`);
+    remove.textContent = 'Eliminar playlist';
+    actions.append(count, remove);
+    heading.append(title, actions);
     detail.append(heading);
     if (!selected.tracks.length) {
       const empty = document.createElement('div');
@@ -238,7 +248,10 @@
       play.dataset.action = 'play-playlist-track';
       play.dataset.track = trackName;
       play.setAttribute('aria-label', `Reproducir ${trackName}`);
-      play.textContent = '▶';
+      const playIcon = document.createElement('span');
+      playIcon.setAttribute('aria-hidden', 'true');
+      playIcon.textContent = '▶';
+      play.append(playIcon);
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'playlist-detail__remove';
@@ -307,19 +320,6 @@
     });
   }
   function renderPlaylists() {
-    playlistList.replaceChildren();
-    playlistNav.hidden = playlists.length === 0 || currentView === 'playlists';
-    playlists.forEach(playlist => {
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.action = 'select-playlist';
-      button.dataset.playlist = playlist.name;
-      button.textContent = `${playlist.name} · ${playlist.tracks.length}`;
-      button.setAttribute('aria-current', String(activePlaylist === playlist));
-      item.append(button);
-      playlistList.append(item);
-    });
     updateCardActions();
     renderPlaylistView();
   }
@@ -431,14 +431,18 @@
       } else if (action === 'create-from-picker') {
         playlistPicker.close();
         playlistDialog.showModal(); playlistDialog.querySelector('input').focus();
-      } else if (action === 'select-playlist') {
-        activePlaylist = playlists.find(playlist => playlist.name === actionButton.dataset.playlist) || null;
-        libraryOnly = false; filterCards(); renderPlaylists();
-        if (activePlaylist) announce(activePlaylist.tracks.length ? `${activePlaylist.name}: ${activePlaylist.tracks.length} episodios. Usa “＋ Playlist” para editarla.` : `${activePlaylist.name} está vacía. Agrega episodios con “＋ Playlist”.`);
-        document.querySelector('.principal').scrollIntoView({ behavior: scrollBehavior });
       } else if (action === 'view-playlist') {
         activePlaylist = playlists.find(playlist => playlist.name === actionButton.dataset.playlist) || playlists[0] || null;
         renderPlaylists();
+        if (window.matchMedia('(max-width: 1023px)').matches) {
+          playlistView.querySelector('.playlist-detail').scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+        }
+      } else if (action === 'delete-playlist') {
+        pendingPlaylistDeletion = playlists.find(playlist => playlist.name === actionButton.dataset.playlist) || null;
+        if (!pendingPlaylistDeletion) return;
+        deletePlaylistDialog.querySelector('#delete-playlist-copy').textContent = `¿Eliminar la playlist “${pendingPlaylistDeletion.name}”? Esta acción no se puede deshacer.`;
+        deletePlaylistDialog.showModal();
+        deletePlaylistDialog.querySelector('button[value="cancel"]').focus();
       } else if (action === 'play-playlist-track') {
         const track = cards.find(card => titleOf(card) === actionButton.dataset.track);
         if (track) { selectCard(track); setPlaying(true); }
@@ -516,6 +520,25 @@
     playlistPicker.close();
     pendingTrack = null;
   });
+  deletePlaylistDialog.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const playlist = pendingPlaylistDeletion;
+    if (event.submitter?.value === 'confirm' && playlist) {
+      const playlistIndex = playlists.indexOf(playlist);
+      if (playlistIndex !== -1) {
+        playlists.splice(playlistIndex, 1);
+        if (activePlaylist === playlist) {
+          activePlaylist = playlists[playlistIndex] || playlists[playlistIndex - 1] || null;
+        }
+        savePlaylists();
+        renderPlaylists();
+        announce(`Playlist “${playlist.name}” eliminada.`);
+      }
+    }
+    pendingPlaylistDeletion = null;
+    deletePlaylistDialog.close();
+  });
+  deletePlaylistDialog.addEventListener('cancel', () => { pendingPlaylistDeletion = null; });
   searchPanel.querySelector('input').addEventListener('input', () => { libraryOnly = false; filterCards(); });
   window.addEventListener('resize', updateShelfControls);
   updateShelfControls();
@@ -534,6 +557,4 @@
     seconds = Number(event.target.value);
     document.querySelector('#demo-time').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
   });
-  document.querySelector('.cabecera__boton:not(.cabecera__boton__avanzar)')?.addEventListener('click', () => history.back());
-  document.querySelector('.cabecera__boton__avanzar')?.addEventListener('click', () => history.forward());
 })();

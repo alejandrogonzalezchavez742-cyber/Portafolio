@@ -7,7 +7,6 @@
 
     .menu-lateral,
     .rodape,
-    .cabecera__boton,
     .seccion-horizontal .tarjeta__subtitulo,
     .seccion-horizontal .tarjeta__player,
     .seccion-vertical .seccion__link {
@@ -62,8 +61,7 @@
         padding-right: 1.25rem;
     }
 
-    .cabecera .cabecera__logo,
-    .cabecera__boton__avanzar {
+    .cabecera .cabecera__logo {
         display: none;
     }
 
