@@ -1,147 +1,200 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora Krono, una aplicación de escritorio en JavaFX, y los proyectos web Culturama, Fokus, WolfPlay y Fake Music.">
+    <meta name="theme-color" content="#141711">
     <title>Proyectos | Alejandro González Chávez</title>
     <link rel="stylesheet" href="./css/style-portafolio.css">
-    <link rel="stylesheet" href="./css/proyectos.css">
-    <link rel="stylesheet" href="./css/proyectos-responsive.css">
+    <link rel="stylesheet" href="./css/proyectos.css?v=4">
 </head>
-
-<body>
-    <header class="header">
+<body class="home-page projects-page">
+    <header class="header home-header">
         <div class="header-container">
-            <a class="brand" href="index.html">Alejandro G.</a>
-            <nav class="header-menu">
-                <a class="header-menu-link" href="index.html">Inicio</a>
+            <a class="brand" href="index.html" aria-label="Alejandro González, inicio">
+                <span class="brand-mark">AG</span>
+                <span class="brand-name">Alejandro González</span>
+            </a>
+            <nav class="header-menu" aria-label="Navegación principal">
+                <a class="header-menu-link" href="index.html#servicios">Servicios</a>
+                <a class="header-menu-link" href="#proyectos" aria-current="page">Proyectos</a>
                 <a class="header-menu-link" href="about.html">Sobre mí</a>
-                <a class="header-menu-link active" href="proyectos.html">Proyectos</a>
-                <a class="header-menu-link" href="certificados.html">Certificados</a>
-                <a class="header-menu-link" href="index.html#contacto">Contacto</a>
+                <a class="header-cta" href="index.html#contacto">Hablemos <span aria-hidden="true">↗</span></a>
             </nav>
         </div>
     </header>
 
-    <main class="proyectos-page">
-
-        <section class="proyectos-cta">
-            <div>
-                <h3>¿Tienes un proyecto en mente?</h3>
-                <p>Puedo ayudarte a convertir tu idea en una experiencia digital profesional y bien construida.</p>
+    <main class="projects-main">
+        <section class="projects-intro" aria-labelledby="projects-title">
+            <div class="projects-intro__copy">
+                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Proyectos seleccionados</p>
+                <h1 id="projects-title">Experiencias digitales <span>en acción.</span></h1>
+                <p class="projects-lede">Una selección de proyectos y demos donde exploro diseño de interfaces, desarrollo web y experiencias interactivas.</p>
             </div>
-            <a class="boton boton-principal" href="index.html#contacto">Contactar</a>
+            <aside class="projects-intro__aside" aria-label="Resumen de proyectos">
+                <div class="projects-count">
+                    <span class="projects-count__number">05</span>
+                    <span class="projects-count__label">proyectos<br>para explorar</span>
+                </div>
+                <a class="projects-scroll" href="#proyectos">Explorar selección <span aria-hidden="true">↓</span></a>
+            </aside>
         </section>
-        <section class="proyectos-grid-section">
-            <div class="section-heading">
-                <h2>Proyectos destacados</h2>
-                <p>Estas son algunas muestras de mi trabajo en diseño, desarrollo web y experiencia digital.</p>
+
+        <section class="projects-showcase" id="proyectos" aria-labelledby="projects-showcase-title">
+            <div class="projects-heading">
+                <div>
+                    <p class="eyebrow">Aplicaciones · Diseño · Desarrollo</p>
+                    <h2 id="projects-showcase-title">Proyectos para explorar.</h2>
+                </div>
+                <p class="projects-heading__note">Desde aplicaciones de escritorio<br>hasta experiencias web.</p>
             </div>
 
-            <div class="proyectos-grid">
-                <article class="proyecto-card">
-                    <div class="proyecto-card__visual">
-                        <img class="proyecto-card__image" src="./img/Proyectos/Proyecto_Fokus.png"
-                            alt="Certificado BigSchool">
-                        <span>Front-End</span>
-                        <span>UX/UI</span>
-                        <span>productividad</span>
-                    </div>
-                    <div class="proyecto-card__content">
-                        <h3>Proyecto Optimiza la productividad</h3>
-                        <p>⏰ fokus es un proyecto que busca la productividad definiendo tareas prioritarias y
-                            facilitando la gestión del tiempo.</p>
-                        <ul class="proyecto-tags">
-                            <li>UX/UI</li>
-                            <li>HTML5</li>
-                            <li>CSS3</li>
-                            <li>TypeScript</li>
+            <div class="projects-grid">
+                <article class="project-feature" aria-labelledby="project-krono-title">
+                    <div class="project-feature__content">
+                        <p class="project-card__category">01 <span>/</span> APLICACIÓN DE ESCRITORIO</p>
+                        <h3 id="project-krono-title">Krono</h3>
+                        <p class="project-feature__description">Una aplicación personal que reúne calendario, gastos de tarjetas y directorio en una sola herramienta. Desarrollada con Java 21 y JavaFX; utiliza PostgreSQL para guardar la información.</p>
+
+                        <section class="project-feature__how" aria-labelledby="krono-how-title">
+                            <h4 id="krono-how-title">Cómo funciona</h4>
+                            <ol>
+                                <li><span>01</span><p><strong>Conecta la base de datos.</strong> Configura PostgreSQL; Krono puede crear las tablas al iniciar si la base está vacía.</p></li>
+                                <li><span>02</span><p><strong>Organiza tu información.</strong> Registra eventos, tareas y alarmas, consulta los periodos de tus tarjetas y encuentra contactos por categoría.</p></li>
+                                <li><span>03</span><p><strong>Recibe recordatorios.</strong> En Windows, Krono puede permanecer en la bandeja y mostrar notificaciones de tus alarmas.</p></li>
+                            </ol>
+                        </section>
+
+                        <ul class="project-card__tags" aria-label="Tecnologías">
+                            <li>Java 21</li>
+                            <li>JavaFX 21</li>
+                            <li>PostgreSQL</li>
+                            <li>Maven</li>
                         </ul>
-                        <a class="proyecto-link" href="Proyectos/Pro_Fokus/index.html">Ver proyecto →</a>
+
+                        <a class="project-feature__repo" href="https://github.com/alejandrogonzalezchavez742-cyber/Java_Krono" target="_blank" rel="noopener noreferrer">
+                            Explorar código en GitHub <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    <div class="project-feature__gallery" aria-label="Capturas de Krono">
+                        <figure class="project-feature__screen project-feature__screen--main">
+                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-claro.png" alt="Calendario de Krono en modo claro, con eventos del día, marcas por categoría y próximos avisos" fetchpriority="high">
+                            <figcaption>Calendario · modo claro</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/tarjetas.png" alt="Vista de tarjetas de crédito con total del periodo, fecha de corte y gastos" loading="lazy" decoding="async">
+                            <figcaption>Tarjetas y gastos</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/directorio.png" alt="Directorio de contactos de Krono en modo oscuro, con filtros por categoría" loading="lazy" decoding="async">
+                            <figcaption>Directorio · modo oscuro</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-oscuro.png" alt="Calendario de Krono en modo oscuro con el detalle del día y la leyenda de categorías" loading="lazy" decoding="async">
+                            <figcaption>Calendario · modo oscuro</figcaption>
+                        </figure>
                     </div>
                 </article>
 
-                <article class="proyecto-card">
-                    <div class="proyecto-card__visual">
-                        <img class="proyecto-card__image" src="./img/Proyectos/Proyecto_Wolf_play.png"
-                            alt="Certificado BigSchool">
-                        <span>Front-End</span>
-                        <span>UX/UI</span>
-                    </div>
-                    <div class="proyecto-card__content">
-                        <h3>Diseño de Interfaz Responsive - Wolf Play</h3>
-                        <p>🎮 Wolf Play es un proyecto simulando una plataforma de videos. Demostrando mis habilidades
-                            en diseño y desarrollo web.</p>
-                        <ul class="proyecto-tags">
-                            <li>HTML5</li>
-                            <li>CSS3</li>
-                            <li>JavaScript</li>
-                            <li>JSON</li>
-                        </ul>
-                        <a class="proyecto-link" href="Proyectos/Pro_video/video.html">Ver proyecto →</a>
-                    </div>
-                </article>
-
-                <article class="proyecto-card">
-                    <div class="proyecto-card__visual">
-                        <img class="proyecto-card__image" src="./img/Proyectos/Proyecto_Fake_music.png"
-                            alt="Certificado BigSchool">
-                        <span>Front-End</span>
-                        <span>Diseño UI</span>
-                    </div>
-                    <div class="proyecto-card__content">
-                        <h3>Diseño de Interfaz Responsive - Fake Music</h3>
-                        <p>🎵 Fake Music es un proyecto simulando una plataforma de música en línea con un diseño
-                            moderno. Demostrando mis habilidades en Front-End y Diseño UI.</p>
-                        <div class="proyecto-actions">
-                            <a class="proyecto-link proyecto-link--secondary" href="https://drive.google.com/"
-                                target="_blank" rel="noreferrer">Ver recursos en Drive ↗</a>
+                <article class="project-card">
+                    <a class="project-card__link" href="Proyectos/Culturama/index.html" aria-labelledby="project-culturama-title">
+                        <div class="project-card__visual">
+                            <img src="./img/culturama.png" alt="Vista previa de Culturama, una interfaz para descubrir eventos culturales" loading="lazy" decoding="async">
+                            <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
-                        <ul class="proyecto-tags">
-                            <li>Figma</li>
-                            <li>UI</li>
-                            <li>Prototipado</li>
-                            <li>HTML</li>
-                            <li>CSS</li>
-                            <li>Grid</li>
-                        </ul>
-                        <a class="proyecto-link" href="Proyectos/Pro_music/music.html">Ver proyecto →</a>
-                    </div>
-                  
-                </article>
-                <article class="proyecto-card">
-                    <div class="proyecto-card__visual">
-                        <img class="proyecto-card__image" src="./img/culturama.png"
-                            alt="Certificado BigSchool">
-                        <span>Front-End</span>
-                    </div>
-                      <div class="proyecto-card__content">
-                        <h3>Diseño de Interfaz Responsive - Culturama</h3>
-                        <p>Culturama es un proyecto simulando una plataforma de eventos culturales con un diseño
-                            moderno. Demostrando mis habilidades en Front-End </p>
-                        
-                        <ul class="proyecto-tags">
-                            <li>Front-End</li>
-                            <li>HTML</li>
-                            <li>CSS</li>
-                            <li>Flex y Grid</li>
-                        </ul>
-                        <a class="proyecto-link" href="Proyectos/Culturama/index.html">Ver proyecto →</a>
-                    </div>
-                  
+                        <div class="project-card__body">
+                            <p class="project-card__category">02 <span>/</span> DISEÑO WEB · RESPONSIVE</p>
+                            <h3 id="project-culturama-title">Culturama</h3>
+                            <p class="project-card__description">Una experiencia para descubrir eventos culturales, explorar categorías y consultar actividades.</p>
+                            <ul class="project-card__tags" aria-label="Características">
+                                <li>Eventos</li>
+                                <li>Categorías</li>
+                                <li>Responsive</li>
+                            </ul>
+                        </div>
+                    </a>
                 </article>
 
+                <article class="project-card">
+                    <a class="project-card__link" href="Proyectos/Pro_Fokus/index.html" aria-labelledby="project-fokus-title">
+                        <div class="project-card__visual">
+                            <img src="./img/Proyectos/Proyecto_Fokus.png" alt="Vista previa de Fokus, una aplicación de productividad y enfoque" loading="lazy" decoding="async">
+                            <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
+                        </div>
+                        <div class="project-card__body">
+                            <p class="project-card__category">03 <span>/</span> PRODUCTIVIDAD · UX/UI</p>
+                            <h3 id="project-fokus-title">Fokus</h3>
+                            <p class="project-card__description">Una app para priorizar tareas y organizar sesiones de enfoque y descanso.</p>
+                            <ul class="project-card__tags" aria-label="Características">
+                                <li>Temporizador</li>
+                                <li>Tareas</li>
+                                <li>Enfoque</li>
+                            </ul>
+                        </div>
+                    </a>
+                </article>
 
+                <article class="project-card">
+                    <a class="project-card__link" href="Proyectos/Pro_video/video.html" aria-labelledby="project-wolfplay-title">
+                        <div class="project-card__visual">
+                            <img src="./img/Proyectos/Proyecto_Wolf_play.png" alt="Vista previa de WolfPlay, una plataforma de videos" loading="lazy" decoding="async">
+                            <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
+                        </div>
+                        <div class="project-card__body">
+                            <p class="project-card__category">04 <span>/</span> VIDEO · EXPERIENCIA DIGITAL</p>
+                            <h3 id="project-wolfplay-title">WolfPlay</h3>
+                            <p class="project-card__description">Una interfaz de videos con exploración por categorías, búsqueda y biblioteca personal.</p>
+                            <ul class="project-card__tags" aria-label="Características">
+                                <li>Catálogo</li>
+                                <li>Búsqueda</li>
+                                <li>Biblioteca</li>
+                            </ul>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <a class="project-card__link" href="Proyectos/Pro_music/music.html" aria-labelledby="project-fake-music-title">
+                        <div class="project-card__visual">
+                            <img src="./img/Proyectos/Proyecto_Fake_music.png" alt="Vista previa de Fake Music, una interfaz de podcasts" loading="lazy" decoding="async">
+                            <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
+                        </div>
+                        <div class="project-card__body">
+                            <p class="project-card__category">05 <span>/</span> PODCASTS · INTERFAZ</p>
+                            <h3 id="project-fake-music-title">Fake Music</h3>
+                            <p class="project-card__description">Un catálogo de podcasts para explorar episodios, guardar favoritos y organizar playlists.</p>
+                            <ul class="project-card__tags" aria-label="Características">
+                                <li>Podcasts</li>
+                                <li>Favoritos</li>
+                                <li>Playlists</li>
+                            </ul>
+                        </div>
+                    </a>
+                </article>
             </div>
         </section>
 
-
+        <section class="projects-contact" aria-labelledby="projects-contact-title">
+            <div>
+                <p class="eyebrow">¿Tienes una idea?</p>
+                <h2 id="projects-contact-title">Hablemos de lo que quieres construir.</h2>
+            </div>
+            <a class="button button-primary" href="index.html#contacto">Cuéntame tu proyecto <span aria-hidden="true">↗</span></a>
+        </section>
     </main>
 
-    <footer class="footer">
-        <p>Portafolio profesional de Alejandro González Chávez</p>
+    <footer class="home-footer">
+        <a class="footer-brand" href="index.html">Alejandro González Chávez</a>
+        <span>Desarrollo web e IA aplicada</span>
+        <nav aria-label="Enlaces del pie de página">
+            <a href="about.html">Sobre mí</a>
+            <a href="certificados.html">Certificados</a>
+            <a href="proyectos.html" aria-current="page">Proyectos</a>
+            <a href="terminos.html">Términos y condiciones</a>
+        </nav>
+        <span class="footer-copy">© 2026</span>
     </footer>
 </body>
-
 </html>

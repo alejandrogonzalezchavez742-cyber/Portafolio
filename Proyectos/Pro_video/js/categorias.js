@@ -1,8 +1,8 @@
-export function filtrarVideos(videos, categoria) {
+window.filtrarVideos = function filtrarVideos(videos, categoria) {
 
     if (categoria === "favoritos") {
         return videos.filter(video => video.favorito);
-    }
+    };
 
     if (categoria === "todo") {
         return videos;

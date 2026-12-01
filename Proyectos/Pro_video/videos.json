@@ -106,5 +106,50 @@
         "favorito": true,
         "url": "https://www.youtube.com/embed/AJJZDB1rk7g?si=IPqjuxnYEBK1tVtn",
         "imagen": "./img/videos/youtube.png"
+    },
+    {
+        "categoria": "desarrollo",
+        "titulo": "HTML Crash Course For Absolute Beginners",
+        "canal": "Traversy Media",
+        "fecha": "Ejemplo recomendado",
+        "favorito": false,
+        "url": "https://www.youtube.com/embed/UB1O30fR-EE",
+        "imagen": "./img/videos/Ellipse 11.png"
+    },
+    {
+        "categoria": "desarrollo",
+        "titulo": "CSS Crash Course For Absolute Beginners",
+        "canal": "Traversy Media",
+        "fecha": "Ejemplo recomendado",
+        "favorito": false,
+        "url": "https://www.youtube.com/embed/yfoY53QXEnI",
+        "imagen": "./img/videos/Ellipse 11.png"
+    },
+    {
+        "categoria": "desarrollo",
+        "titulo": "JavaScript Full Course for Beginners",
+        "canal": "freeCodeCamp.org",
+        "fecha": "Ejemplo recomendado",
+        "favorito": false,
+        "url": "https://www.youtube.com/embed/PkZNo7MFNFg",
+        "imagen": "./img/videos/Ellipse 11.png"
+    },
+    {
+        "categoria": "desarrollo",
+        "titulo": "Git & GitHub Crash Course",
+        "canal": "Traversy Media",
+        "fecha": "Ejemplo recomendado",
+        "favorito": false,
+        "url": "https://www.youtube.com/embed/SWYqp7iY_Tc",
+        "imagen": "./img/videos/Ellipse 11.png"
+    },
+    {
+        "categoria": "figma",
+        "titulo": "Figma UI Design Tutorial: Get Started in Just 24 Minutes!",
+        "canal": "AJ&Smart",
+        "fecha": "Ejemplo recomendado",
+        "favorito": false,
+        "url": "https://www.youtube.com/embed/FTFaQWZBqQ8",
+        "imagen": "./img/videos/figma.png"
     }
 ]

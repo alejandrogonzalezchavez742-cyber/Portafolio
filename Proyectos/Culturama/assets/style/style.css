@@ -132,6 +132,9 @@ h1 { font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.025em; }
 .brand--footer img { width: 76px; }
 .site-footer p { margin: 0; color: #c2beb6; font-size: .9rem; }
 .site-footer__inner > a:last-child { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.site-footer__terms { margin-left: 10px; color: #f4f1eb; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.site-footer__terms:hover { color: var(--yellow); }
+.site-footer__terms:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .event-dialog { position: fixed; width: min(92vw, 570px); max-width: none; max-height: min(90vh, 820px); padding: 0; overflow: auto; border: 0; border-radius: 8px; color: var(--ink); background: var(--white); box-shadow: 0 24px 90px #0005; }
 .event-dialog::backdrop { background: #111c; backdrop-filter: blur(3px); }

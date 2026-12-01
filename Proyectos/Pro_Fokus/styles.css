@@ -236,6 +236,17 @@ h6 {
     font-size: 1.15rem;
 }
 
+.app__footer-terms {
+    color: var(--color-secondary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.app__footer-terms:focus-visible {
+    outline: 0.2rem solid #fff;
+    outline-offset: 0.3rem;
+}
+
 .app__footer-link:focus-visible,
 .app__footer-brand:focus-visible {
     outline: 0.2rem solid #fff;
