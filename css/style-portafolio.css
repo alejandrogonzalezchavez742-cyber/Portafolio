@@ -837,6 +837,14 @@ main {
     .flow-result strong { font-size: .62rem; }
     .human-chip { padding: 7px 6px; font-size: .5rem; }
 }
+@media (min-width: 1001px) and (max-height: 820px) {
+    .sales-hero { padding-top: 32px; padding-bottom: 70px; }
+    .hero-copy > .eyebrow { margin-bottom: 18px; }
+    .hero-copy h1 { font-size: clamp(2.8rem, 4.6vw, 4.9rem); }
+    .hero-lede { margin-top: 20px; }
+    .hero-actions { margin-top: 24px; }
+    .hero-note { margin-top: 20px; }
+}
 
 /* Página Sobre mí: misma identidad visual que la portada */
 .about-page .about-current { color: var(--home-acid); }
