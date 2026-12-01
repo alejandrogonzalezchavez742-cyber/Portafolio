@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explora MiniFig Vault, Krono y proyectos web como Culturama, Fokus, WolfPlay y Fake Music.">
+    <meta name="description" content="Explora Krono, Extracto, MiniFig Vault y proyectos web como Culturama, Fokus, WolfPlay y Fake Music.">
     <meta name="theme-color" content="#141711">
     <title>Proyectos | Alejandro González Chávez</title>
     <link rel="stylesheet" href="./css/style-portafolio.css">
@@ -34,7 +34,7 @@
             </div>
             <aside class="projects-intro__aside" aria-label="Resumen de proyectos">
                 <div class="projects-count">
-                    <span class="projects-count__number">06</span>
+                    <span class="projects-count__number">07</span>
                     <span class="projects-count__label">proyectos<br>para explorar</span>
                 </div>
                 <a class="projects-scroll" href="#proyectos">Explorar selección <span aria-hidden="true">↓</span></a>
@@ -51,9 +51,143 @@
             </div>
 
             <div class="projects-grid">
+                <article class="project-feature" aria-labelledby="project-krono-title">
+                    <div class="project-feature__content">
+                        <p class="project-card__category">01 <span>/</span> APLICACIÓN DE ESCRITORIO</p>
+                        <h3 id="project-krono-title">Krono</h3>
+                        <p class="project-feature__description">Una aplicación personal que reúne calendario, gastos de tarjetas y directorio en una sola herramienta. Desarrollada con Java 21 y JavaFX; utiliza PostgreSQL para guardar la información.</p>
+
+                        <section class="project-feature__how" aria-labelledby="krono-how-title">
+                            <h4 id="krono-how-title">Cómo funciona</h4>
+                            <ol>
+                                <li><span>01</span><p><strong>Conecta la base de datos.</strong> Configura PostgreSQL; Krono puede crear las tablas al iniciar si la base está vacía.</p></li>
+                                <li><span>02</span><p><strong>Organiza tu información.</strong> Registra eventos, tareas y alarmas, consulta los periodos de tus tarjetas y encuentra contactos por categoría.</p></li>
+                                <li><span>03</span><p><strong>Recibe recordatorios.</strong> En Windows, Krono puede permanecer en la bandeja y mostrar notificaciones de tus alarmas.</p></li>
+                            </ol>
+                        </section>
+
+                        <ul class="project-card__tags" aria-label="Tecnologías">
+                            <li>Java 21</li>
+                            <li>JavaFX 21</li>
+                            <li>PostgreSQL</li>
+                            <li>Maven</li>
+                        </ul>
+
+                        <p class="project-feature__availability">Código fuente privado</p>
+                    </div>
+
+                    <div class="project-feature__gallery" aria-label="Capturas de Krono">
+                        <figure class="project-feature__screen project-feature__screen--main">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="0">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-claro.png" alt="Calendario de Krono en modo claro, con eventos del día, marcas por categoría y próximos avisos" fetchpriority="high">
+                            </button>
+                            <figcaption>Calendario · modo claro</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="1">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/tarjetas.png" alt="Vista de tarjetas de crédito con total del periodo, fecha de corte y gastos" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Tarjetas y gastos</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="2">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/directorio.png" alt="Directorio de contactos de Krono en modo oscuro, con filtros por categoría" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Directorio · modo oscuro</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="3">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-oscuro.png" alt="Calendario de Krono en modo oscuro con el detalle del día y la leyenda de categorías" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Calendario · modo oscuro</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <article class="project-feature" aria-labelledby="project-extracto-title">
+                    <div class="project-feature__content">
+                        <p class="project-card__category">02 <span>/</span> RAG · PROCESAMIENTO DOCUMENTAL</p>
+                        <h3 id="project-extracto-title">Extracto</h3>
+                        <p class="project-feature__description">Una aplicación local para organizar facturas, recibos y contratos. Extrae datos con IA, los guarda en PostgreSQL y permite consultar los documentos con búsqueda semántica o preguntas de cálculo.</p>
+
+                        <section class="project-feature__how" aria-labelledby="extracto-how-title">
+                            <h4 id="extracto-how-title">Cómo funciona</h4>
+                            <ol>
+                                <li><span>01</span><p><strong>Carga un documento.</strong> Sube una imagen o un PDF y revisa su vista previa antes de procesarlo.</p></li>
+                                <li><span>02</span><p><strong>Extrae la información.</strong> Ollama y un modelo de visión identifican si es factura, recibo o contrato y extraen sus datos localmente.</p></li>
+                                <li><span>03</span><p><strong>Consulta tus documentos.</strong> Pregunta en lenguaje natural con RAG o solicita cálculos sobre los datos guardados; las respuestas incluyen sus fuentes.</p></li>
+                            </ol>
+                        </section>
+
+                        <ul class="project-card__tags" aria-label="Tecnologías">
+                            <li>Next.js</li>
+                            <li>TypeScript</li>
+                            <li>PostgreSQL</li>
+                            <li>pgvector</li>
+                            <li>Ollama</li>
+                            <li>RAG</li>
+                            <li>SQL</li>
+                        </ul>
+
+                        <p class="project-feature__availability">Procesamiento local con Ollama · requiere PostgreSQL y modelos locales</p>
+                    </div>
+
+                    <div class="project-feature__gallery" aria-label="Capturas de Extracto">
+                        <figure class="project-feature__screen project-feature__screen--main">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="0">
+                                <img src="./img/Proyectos/Extracto/subida-y-extraccion.png" alt="Pantalla de Extracto con la carga de archivos, vista previa del recibo y datos extraídos" fetchpriority="high">
+                            </button>
+                            <figcaption>Carga, vista previa y extracción</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="1">
+                                <img src="./img/Proyectos/Extracto/vista-previa-y-datos.png" alt="Vista previa del recibo junto al formulario de datos detectados" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Vista previa y datos detectados</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="2">
+                                <img src="./img/Proyectos/Extracto/datos-del-recibo.png" alt="Campos detallados extraídos del recibo, incluidos emisor y pagador" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Detalle de los datos extraídos</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button project-feature__screen-button--more" type="button" data-gallery-group="extracto" data-gallery-index="3" aria-label="Ampliar la respuesta del chat y abrir la galería con cuatro imágenes más">
+                                <img src="./img/Proyectos/Extracto/chat-con-fuentes.png" alt="Respuesta del chat de Extracto con referencias a los documentos fuente" loading="lazy" decoding="async">
+                                <span class="project-feature__screen-more" aria-hidden="true"><strong>···</strong><span>4 imágenes más</span></span>
+                            </button>
+                            <figcaption>Chat con fuentes citadas</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen project-feature__screen--hidden">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="4">
+                                <img src="./img/Proyectos/Extracto/documentos-guardados.png" alt="Tabla con documentos guardados, tipo, emisor, fecha e importe" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Documentos guardados</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen project-feature__screen--hidden">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="5">
+                                <img src="./img/Proyectos/Extracto/preguntas-sugeridas.png" alt="Chat de Extracto con preguntas sugeridas para consultar los documentos" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Preguntas sugeridas</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen project-feature__screen--hidden">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="6">
+                                <img src="./img/Proyectos/Extracto/vista-completa.png" alt="Vista completa de Extracto con un recibo y su información extraída" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Vista completa de la aplicación</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen project-feature__screen--hidden">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="7">
+                                <img src="./img/Proyectos/Extracto/documentos-y-chat.png" alt="Documentos guardados y chat con preguntas sugeridas" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Documentos y consultas</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
                 <article class="project-feature project-feature--minifig" aria-labelledby="project-minifig-title">
                     <div class="project-feature__content">
-                        <p class="project-card__category">01 <span>/</span> APLICACIÓN WEB · COLECCIONISMO</p>
+                        <p class="project-card__category">03 <span>/</span> APLICACIÓN WEB · COLECCIONISMO</p>
                         <h3 id="project-minifig-title">MiniFig Vault</h3>
                         <p class="project-feature__description">Una aplicación web para organizar sets LEGO y minifiguras: registra piezas, controla estados y precios, crea una lista de deseos y consulta estadísticas de tu colección.</p>
 
@@ -124,59 +258,6 @@
                     </div>
                 </article>
 
-                <article class="project-feature" aria-labelledby="project-krono-title">
-                    <div class="project-feature__content">
-                        <p class="project-card__category">02 <span>/</span> APLICACIÓN DE ESCRITORIO</p>
-                        <h3 id="project-krono-title">Krono</h3>
-                        <p class="project-feature__description">Una aplicación personal que reúne calendario, gastos de tarjetas y directorio en una sola herramienta. Desarrollada con Java 21 y JavaFX; utiliza PostgreSQL para guardar la información.</p>
-
-                        <section class="project-feature__how" aria-labelledby="krono-how-title">
-                            <h4 id="krono-how-title">Cómo funciona</h4>
-                            <ol>
-                                <li><span>01</span><p><strong>Conecta la base de datos.</strong> Configura PostgreSQL; Krono puede crear las tablas al iniciar si la base está vacía.</p></li>
-                                <li><span>02</span><p><strong>Organiza tu información.</strong> Registra eventos, tareas y alarmas, consulta los periodos de tus tarjetas y encuentra contactos por categoría.</p></li>
-                                <li><span>03</span><p><strong>Recibe recordatorios.</strong> En Windows, Krono puede permanecer en la bandeja y mostrar notificaciones de tus alarmas.</p></li>
-                            </ol>
-                        </section>
-
-                        <ul class="project-card__tags" aria-label="Tecnologías">
-                            <li>Java 21</li>
-                            <li>JavaFX 21</li>
-                            <li>PostgreSQL</li>
-                            <li>Maven</li>
-                        </ul>
-
-                        <p class="project-feature__availability">Código fuente privado</p>
-                    </div>
-
-                    <div class="project-feature__gallery" aria-label="Capturas de Krono">
-                        <figure class="project-feature__screen project-feature__screen--main">
-                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="0">
-                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-claro.png" alt="Calendario de Krono en modo claro, con eventos del día, marcas por categoría y próximos avisos" fetchpriority="high">
-                            </button>
-                            <figcaption>Calendario · modo claro</figcaption>
-                        </figure>
-                        <figure class="project-feature__screen">
-                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="1">
-                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/tarjetas.png" alt="Vista de tarjetas de crédito con total del periodo, fecha de corte y gastos" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>Tarjetas y gastos</figcaption>
-                        </figure>
-                        <figure class="project-feature__screen">
-                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="2">
-                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/directorio.png" alt="Directorio de contactos de Krono en modo oscuro, con filtros por categoría" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>Directorio · modo oscuro</figcaption>
-                        </figure>
-                        <figure class="project-feature__screen">
-                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="3">
-                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-oscuro.png" alt="Calendario de Krono en modo oscuro con el detalle del día y la leyenda de categorías" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>Calendario · modo oscuro</figcaption>
-                        </figure>
-                    </div>
-                </article>
-
                 <article class="project-card">
                     <a class="project-card__link" href="Proyectos/Culturama/index.html" aria-labelledby="project-culturama-title">
                         <div class="project-card__visual">
@@ -184,7 +265,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">03 <span>/</span> DISEÑO WEB · RESPONSIVE</p>
+                            <p class="project-card__category">04 <span>/</span> DISEÑO WEB · RESPONSIVE</p>
                             <h3 id="project-culturama-title">Culturama</h3>
                             <p class="project-card__description">Una experiencia para descubrir eventos culturales, explorar categorías y consultar actividades.</p>
                             <ul class="project-card__tags" aria-label="Características">
@@ -203,7 +284,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">04 <span>/</span> PRODUCTIVIDAD · UX/UI</p>
+                            <p class="project-card__category">05 <span>/</span> PRODUCTIVIDAD · UX/UI</p>
                             <h3 id="project-fokus-title">Fokus</h3>
                             <p class="project-card__description">Una app para priorizar tareas y organizar sesiones de enfoque y descanso.</p>
                             <ul class="project-card__tags" aria-label="Características">
@@ -222,7 +303,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">05 <span>/</span> VIDEO · EXPERIENCIA DIGITAL</p>
+                            <p class="project-card__category">06 <span>/</span> VIDEO · EXPERIENCIA DIGITAL</p>
                             <h3 id="project-wolfplay-title">WolfPlay</h3>
                             <p class="project-card__description">Una interfaz de videos con exploración por categorías, búsqueda y biblioteca personal.</p>
                             <ul class="project-card__tags" aria-label="Características">
@@ -241,7 +322,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">06 <span>/</span> PODCASTS · INTERFAZ</p>
+                            <p class="project-card__category">07 <span>/</span> PODCASTS · INTERFAZ</p>
                             <h3 id="project-fake-music-title">Fake Music</h3>
                             <p class="project-card__description">Un catálogo de podcasts para explorar episodios, guardar favoritos y organizar playlists.</p>
                             <ul class="project-card__tags" aria-label="Características">

@@ -646,7 +646,7 @@ main {
 .flow-check { margin-left: auto; color: var(--home-acid); font-size: .9rem; }
 .flow-connector { height: 41px; margin-left: 41px; border-left: 1px dashed rgba(212, 243, 106, .48); }
 .flow-connector span { display: block; width: 6px; height: 6px; margin: 35px 0 0 -3px; border-radius: 50%; background: var(--home-acid); }
-.flow-ai { margin-left: 48px; border-color: rgba(212, 243, 106, .42); background: #303a23; }
+.flow-ai { --flow-ai-indent: 48px; width: min(380px, calc(100% - var(--flow-ai-indent))); margin-left: var(--flow-ai-indent); border-color: rgba(212, 243, 106, .42); background: #303a23; }
 .icon-spark { background: var(--home-acid); color: #1c2412; }
 .flow-arrow { margin-left: auto; color: var(--home-acid); }
 .connector-split { margin-left: 77px; }
@@ -764,7 +764,7 @@ main {
     .visual-topline { font-size: .48rem; }
     .visual-live { font-size: .44rem; }
     .flow-trigger { margin-top: 34px; margin-left: 0; }
-    .flow-ai { margin-left: 25px; }
+    .flow-ai { --flow-ai-indent: 25px; }
     .connector-split { margin-left: 49px; }
     .flow-outcomes { gap: 8px; margin-left: 52px; }
     .flow-card { gap: 10px; padding: 12px; }
@@ -806,7 +806,7 @@ main {
     .flow-card { gap: 8px; padding: 10px; }
     .flow-icon { width: 30px; height: 30px; }
     .flow-outcomes { margin-left: 40px; }
-    .flow-ai { margin-left: 18px; }
+    .flow-ai { --flow-ai-indent: 18px; }
     .connector-split { margin-left: 39px; }
     .visual-caption { right: 12px; left: 12px; }
 }
