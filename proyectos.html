@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explora Krono, una aplicación de escritorio en JavaFX, y los proyectos web Culturama, Fokus, WolfPlay y Fake Music.">
+    <meta name="description" content="Explora MiniFig Vault, Krono y proyectos web como Culturama, Fokus, WolfPlay y Fake Music.">
     <meta name="theme-color" content="#141711">
     <title>Proyectos | Alejandro González Chávez</title>
     <link rel="stylesheet" href="./css/style-portafolio.css">
-    <link rel="stylesheet" href="./css/proyectos.css?v=4">
+    <link rel="stylesheet" href="./css/proyectos.css?v=9">
 </head>
 <body class="home-page projects-page">
     <header class="header home-header">
         <div class="header-container">
-            <a class="brand" href="index.html" aria-label="Alejandro González, inicio">
+            <a class="brand" href="index.html" aria-label="Alejandro González Chávez, inicio">
                 <span class="brand-mark">AG</span>
-                <span class="brand-name">Alejandro González</span>
+                <span class="brand-name">Alejandro González Chávez</span>
             </a>
             <nav class="header-menu" aria-label="Navegación principal">
                 <a class="header-menu-link" href="index.html#servicios">Servicios</a>
@@ -34,7 +34,7 @@
             </div>
             <aside class="projects-intro__aside" aria-label="Resumen de proyectos">
                 <div class="projects-count">
-                    <span class="projects-count__number">05</span>
+                    <span class="projects-count__number">06</span>
                     <span class="projects-count__label">proyectos<br>para explorar</span>
                 </div>
                 <a class="projects-scroll" href="#proyectos">Explorar selección <span aria-hidden="true">↓</span></a>
@@ -51,9 +51,82 @@
             </div>
 
             <div class="projects-grid">
+                <article class="project-feature project-feature--minifig" aria-labelledby="project-minifig-title">
+                    <div class="project-feature__content">
+                        <p class="project-card__category">01 <span>/</span> APLICACIÓN WEB · COLECCIONISMO</p>
+                        <h3 id="project-minifig-title">MiniFig Vault</h3>
+                        <p class="project-feature__description">Una aplicación web para organizar sets LEGO y minifiguras: registra piezas, controla estados y precios, crea una lista de deseos y consulta estadísticas de tu colección.</p>
+
+                        <section class="project-feature__how" aria-labelledby="minifig-how-title">
+                            <h4 id="minifig-how-title">Cómo funciona</h4>
+                            <ol>
+                                <li><span>01</span><p><strong>Crea tu cuenta.</strong> Regístrate, verifica tu correo e inicia sesión para acceder a tu espacio personal.</p></li>
+                                <li><span>02</span><p><strong>Organiza tu colección.</strong> Añade sets o minifiguras con su temática, piezas, precio, imagen, notas y estado.</p></li>
+                                <li><span>03</span><p><strong>Consulta y administra.</strong> Filtra artículos, revisa estadísticas y deseos; el panel de administración gestiona usuarios y temáticas.</p></li>
+                            </ol>
+                        </section>
+
+                        <ul class="project-card__tags" aria-label="Tecnologías">
+                            <li>Laravel 13</li>
+                            <li>React 18</li>
+                            <li>TypeScript</li>
+                            <li>Inertia</li>
+                            <li>PostgreSQL</li>
+                            <li>Tailwind CSS</li>
+                        </ul>
+                        <p class="project-feature__availability">Código fuente privado</p>
+                    </div>
+
+                    <div class="project-feature__gallery" aria-label="Capturas de MiniFig Vault">
+                        <figure class="project-feature__screen project-feature__screen--main">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="minifig" data-gallery-index="0">
+                                <img src="./img/Proyectos/MinifigVault/inicio.png" alt="Página de inicio de MiniFig Vault" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Inicio · MiniFig Vault</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="minifig" data-gallery-index="1">
+                                <img src="./img/Proyectos/MinifigVault/coleccion-resumen.png" alt="Mi colección con estadísticas, filtros y sets LEGO" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Colección · estadísticas y filtros</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="minifig" data-gallery-index="2">
+                                <img src="./img/Proyectos/MinifigVault/coleccion-articulos.png" alt="Sets de LEGO de la colección con sus estados y datos" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Sets de la colección</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen">
+                            <button class="project-feature__screen-button project-feature__screen-button--more" type="button" data-gallery-group="minifig" data-gallery-index="3" aria-label="Ampliar administración y abrir la galería con tres imágenes más">
+                                <img src="./img/Proyectos/MinifigVault/administracion.png" alt="Panel de administración con el correo personal oculto" loading="lazy" decoding="async">
+                                <span class="project-feature__screen-more" aria-hidden="true"><strong>···</strong><span>3 imágenes más</span></span>
+                            </button>
+                            <figcaption>Administración</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen project-feature__screen--hidden">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="minifig" data-gallery-index="4">
+                                <img src="./img/Proyectos/MinifigVault/coleccion.png" alt="Vista de la colección vacía con filtros y estadísticas" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Colección vacía</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen project-feature__screen--hidden">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="minifig" data-gallery-index="5">
+                                <img src="./img/Proyectos/MinifigVault/perfil.png" alt="Perfil para actualizar nombre, correo y contraseña" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Perfil</figcaption>
+                        </figure>
+                        <figure class="project-feature__screen project-feature__screen--hidden">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="minifig" data-gallery-index="6">
+                                <img src="./img/Proyectos/MinifigVault/login.png" alt="Formulario de inicio de sesión de MiniFig Vault" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>Inicio de sesión</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
                 <article class="project-feature" aria-labelledby="project-krono-title">
                     <div class="project-feature__content">
-                        <p class="project-card__category">01 <span>/</span> APLICACIÓN DE ESCRITORIO</p>
+                        <p class="project-card__category">02 <span>/</span> APLICACIÓN DE ESCRITORIO</p>
                         <h3 id="project-krono-title">Krono</h3>
                         <p class="project-feature__description">Una aplicación personal que reúne calendario, gastos de tarjetas y directorio en una sola herramienta. Desarrollada con Java 21 y JavaFX; utiliza PostgreSQL para guardar la información.</p>
 
@@ -73,26 +146,32 @@
                             <li>Maven</li>
                         </ul>
 
-                        <a class="project-feature__repo" href="https://github.com/alejandrogonzalezchavez742-cyber/Java_Krono" target="_blank" rel="noopener noreferrer">
-                            Explorar código en GitHub <span aria-hidden="true">↗</span>
-                        </a>
+                        <p class="project-feature__availability">Código fuente privado</p>
                     </div>
 
                     <div class="project-feature__gallery" aria-label="Capturas de Krono">
                         <figure class="project-feature__screen project-feature__screen--main">
-                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-claro.png" alt="Calendario de Krono en modo claro, con eventos del día, marcas por categoría y próximos avisos" fetchpriority="high">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="0">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-claro.png" alt="Calendario de Krono en modo claro, con eventos del día, marcas por categoría y próximos avisos" fetchpriority="high">
+                            </button>
                             <figcaption>Calendario · modo claro</figcaption>
                         </figure>
                         <figure class="project-feature__screen">
-                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/tarjetas.png" alt="Vista de tarjetas de crédito con total del periodo, fecha de corte y gastos" loading="lazy" decoding="async">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="1">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/tarjetas.png" alt="Vista de tarjetas de crédito con total del periodo, fecha de corte y gastos" loading="lazy" decoding="async">
+                            </button>
                             <figcaption>Tarjetas y gastos</figcaption>
                         </figure>
                         <figure class="project-feature__screen">
-                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/directorio.png" alt="Directorio de contactos de Krono en modo oscuro, con filtros por categoría" loading="lazy" decoding="async">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="2">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/directorio.png" alt="Directorio de contactos de Krono en modo oscuro, con filtros por categoría" loading="lazy" decoding="async">
+                            </button>
                             <figcaption>Directorio · modo oscuro</figcaption>
                         </figure>
                         <figure class="project-feature__screen">
-                            <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-oscuro.png" alt="Calendario de Krono en modo oscuro con el detalle del día y la leyenda de categorías" loading="lazy" decoding="async">
+                            <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="3">
+                                <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-oscuro.png" alt="Calendario de Krono en modo oscuro con el detalle del día y la leyenda de categorías" loading="lazy" decoding="async">
+                            </button>
                             <figcaption>Calendario · modo oscuro</figcaption>
                         </figure>
                     </div>
@@ -105,7 +184,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">02 <span>/</span> DISEÑO WEB · RESPONSIVE</p>
+                            <p class="project-card__category">03 <span>/</span> DISEÑO WEB · RESPONSIVE</p>
                             <h3 id="project-culturama-title">Culturama</h3>
                             <p class="project-card__description">Una experiencia para descubrir eventos culturales, explorar categorías y consultar actividades.</p>
                             <ul class="project-card__tags" aria-label="Características">
@@ -124,7 +203,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">03 <span>/</span> PRODUCTIVIDAD · UX/UI</p>
+                            <p class="project-card__category">04 <span>/</span> PRODUCTIVIDAD · UX/UI</p>
                             <h3 id="project-fokus-title">Fokus</h3>
                             <p class="project-card__description">Una app para priorizar tareas y organizar sesiones de enfoque y descanso.</p>
                             <ul class="project-card__tags" aria-label="Características">
@@ -143,7 +222,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">04 <span>/</span> VIDEO · EXPERIENCIA DIGITAL</p>
+                            <p class="project-card__category">05 <span>/</span> VIDEO · EXPERIENCIA DIGITAL</p>
                             <h3 id="project-wolfplay-title">WolfPlay</h3>
                             <p class="project-card__description">Una interfaz de videos con exploración por categorías, búsqueda y biblioteca personal.</p>
                             <ul class="project-card__tags" aria-label="Características">
@@ -162,7 +241,7 @@
                             <span class="project-card__action">Ver demo <span aria-hidden="true">↗</span></span>
                         </div>
                         <div class="project-card__body">
-                            <p class="project-card__category">05 <span>/</span> PODCASTS · INTERFAZ</p>
+                            <p class="project-card__category">06 <span>/</span> PODCASTS · INTERFAZ</p>
                             <h3 id="project-fake-music-title">Fake Music</h3>
                             <p class="project-card__description">Un catálogo de podcasts para explorar episodios, guardar favoritos y organizar playlists.</p>
                             <ul class="project-card__tags" aria-label="Características">
@@ -185,6 +264,24 @@
         </section>
     </main>
 
+    <dialog class="project-lightbox" id="project-lightbox" aria-label="Galería de capturas">
+        <div class="project-lightbox__layout">
+            <button class="project-lightbox__close" type="button" aria-label="Cerrar galería">×</button>
+            <button class="project-lightbox__control" type="button" data-gallery-previous aria-label="Imagen anterior"><span aria-hidden="true">←</span></button>
+            <figure class="project-lightbox__figure">
+                <div class="project-lightbox__viewport">
+                    <img class="project-lightbox__image" data-lightbox-image alt="">
+                </div>
+                <figcaption class="project-lightbox__caption" aria-live="polite">
+                    <span data-lightbox-caption></span>
+                    <button class="project-lightbox__zoom" type="button" data-gallery-zoom aria-pressed="false">Ver tamaño real</button>
+                    <span class="project-lightbox__counter"><span data-lightbox-count>1</span> / <span data-lightbox-total>9</span></span>
+                </figcaption>
+            </figure>
+            <button class="project-lightbox__control" type="button" data-gallery-next aria-label="Siguiente imagen"><span aria-hidden="true">→</span></button>
+        </div>
+    </dialog>
+
     <footer class="home-footer">
         <a class="footer-brand" href="index.html">Alejandro González Chávez</a>
         <span>Desarrollo web e IA aplicada</span>
@@ -196,5 +293,6 @@
         </nav>
         <span class="footer-copy">© 2026</span>
     </footer>
+    <script src="./js/project-gallery.js" defer></script>
 </body>
 </html>
