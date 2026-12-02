@@ -10,7 +10,7 @@ Portafolio personal para presentar mi perfil, proyectos y certificaciones en des
 - `certificados.html`: certificados.
 - `css/`: estilos del sitio principal.
 - `img/` y `assets/`: imágenes y recursos visuales.
-- `Proyectos/`: demos independientes, como Culturama, Pro Fokus, Pro Music y Pro Video.
+- `Proyectos/`: demos independientes, como Clima, Ritmo, Culturama, Pro Fokus, Pro Music y Pro Video.
 
 ## Cómo verlo
 
@@ -25,6 +25,8 @@ python -m http.server 8000
 Luego visita [http://localhost:8000](http://localhost:8000). También puedes abrir directamente las páginas HTML de cada demo dentro de `Proyectos/`; revisa el README de la demo cuando exista.
 
 La demo **Clima** usa React y Vite, así que no debe abrirse como archivo `file://`. Para desarrollarla, entra en `Proyectos/Clima` y ejecuta `npm install` y `npm run dev`.
+
+La demo **Ritmo** es una aplicación independiente de HTML, CSS y JavaScript; no necesita instalar dependencias. Sus tareas y la preferencia de tema se guardan en el almacenamiento local del navegador.
 
 ## Despliegue en Netlify
 

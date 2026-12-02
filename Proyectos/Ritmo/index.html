@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" id="theme-color" content="#f5f6f4" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Organiza tus tareas en un tablero Kanban, define prioridades y conserva tus actividades en este dispositivo." />
+    <title>Ritmo — Organiza tu trabajo con claridad</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell" id="inicio">
+      <header class="topbar">
+        <div class="topbar__inner">
+          <a class="brand" href="#inicio" aria-label="Ritmo, inicio">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 18h5l3-8 5 14 3-8h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="brand__word">ritmo<span>.</span></span>
+          </a>
+          <div class="topbar__actions">
+            <span class="topbar__caption">TU ESPACIO DE TRABAJO</span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+              <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="theme-toggle__label">Tema</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div class="welcome__copy">
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> UN PASO A LA VEZ</p>
+            <h1 id="welcome-title">Haz que las cosas <span>avancen.</span></h1>
+            <p class="welcome__description">Un tablero claro para ordenar tus ideas, elegir prioridades y seguir el progreso sin perder el ritmo.</p>
+          </div>
+          <div class="welcome__date">
+            <span class="welcome__date-label">HOY</span>
+            <time id="today-date"></time>
+          </div>
+        </section>
+
+        <section class="overview" aria-label="Resumen de tareas">
+          <article class="overview-card overview-card--total">
+            <span class="overview-card__label">Tareas en total</span>
+            <strong class="overview-card__value" id="total-count">0</strong>
+            <span class="overview-card__note">En tu tablero</span>
+          </article>
+          <article class="overview-card overview-card--progress">
+            <span class="overview-card__label">En progreso</span>
+            <strong class="overview-card__value" id="progress-count">0</strong>
+            <span class="overview-card__note">En lo que trabajas</span>
+          </article>
+          <article class="overview-card overview-card--done">
+            <span class="overview-card__label">Completadas</span>
+            <strong class="overview-card__value" id="done-count">0</strong>
+            <span class="overview-card__note">Pequeños avances</span>
+          </article>
+        </section>
+
+        <section class="board-section" aria-labelledby="board-title">
+          <div class="board-toolbar">
+            <div class="board-toolbar__heading">
+              <p class="eyebrow">TU PLAN, DE UN VISTAZO</p>
+              <h2 id="board-title">Tablero de tareas</h2>
+            </div>
+            <div class="board-toolbar__controls">
+              <label class="search-field">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
+                  <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span class="sr-only">Buscar tareas</span>
+                <input id="task-search" type="search" placeholder="Buscar tareas" autocomplete="off" enterkeyhint="search" />
+              </label>
+              <label class="filter-field">
+                <span class="sr-only">Filtrar por prioridad</span>
+                <select id="priority-filter">
+                  <option value="all">Todas las prioridades</option>
+                  <option value="high">Prioridad alta</option>
+                  <option value="medium">Prioridad media</option>
+                  <option value="low">Prioridad baja</option>
+                </select>
+              </label>
+              <button class="button button--primary" type="button" data-add-task>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>Nueva tarea</span>
+              </button>
+            </div>
+          </div>
+          <p class="board-hint">Arrastra una tarea para cambiar su estado o usa el selector de cada tarjeta. En móvil, desliza para ver las columnas.</p>
+
+          <div class="board" id="task-board" role="group" aria-label="Tablero Kanban">
+            <section class="board-column" data-status="todo" aria-labelledby="todo-title">
+              <header class="board-column__header">
+                <div class="board-column__title-wrap">
+                  <span class="column-indicator column-indicator--todo" aria-hidden="true"></span>
+                  <h3 id="todo-title">Por hacer</h3>
+                  <span class="board-column__count" data-count-for="todo">0</span>
+                </div>
+                <button class="icon-button column-add" type="button" data-add-task data-status="todo" aria-label="Añadir tarea por hacer" title="Añadir tarea">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </header>
+              <div class="board-column__cards" data-cards-for="todo"></div>
+              <p class="column-empty" data-empty-for="todo">Nada pendiente. Buen momento para planificar.</p>
+            </section>
+
+            <section class="board-column" data-status="progress" aria-labelledby="progress-title">
+              <header class="board-column__header">
+                <div class="board-column__title-wrap">
+                  <span class="column-indicator column-indicator--progress" aria-hidden="true"></span>
+                  <h3 id="progress-title">En progreso</h3>
+                  <span class="board-column__count" data-count-for="progress">0</span>
+                </div>
+                <button class="icon-button column-add" type="button" data-add-task data-status="progress" aria-label="Añadir tarea en progreso" title="Añadir tarea">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </header>
+              <div class="board-column__cards" data-cards-for="progress"></div>
+              <p class="column-empty" data-empty-for="progress">Todavía no hay nada en marcha.</p>
+            </section>
+
+            <section class="board-column" data-status="done" aria-labelledby="done-title">
+              <header class="board-column__header">
+                <div class="board-column__title-wrap">
+                  <span class="column-indicator column-indicator--done" aria-hidden="true"></span>
+                  <h3 id="done-title">Completadas</h3>
+                  <span class="board-column__count" data-count-for="done">0</span>
+                </div>
+                <button class="icon-button column-add" type="button" data-add-task data-status="done" aria-label="Añadir tarea completada" title="Añadir tarea">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </header>
+              <div class="board-column__cards" data-cards-for="done"></div>
+              <p class="column-empty" data-empty-for="done">Tus logros aparecerán aquí.</p>
+            </section>
+          </div>
+        </section>
+
+        <p class="storage-note">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          Tus tareas se guardan solo en este dispositivo.
+        </p>
+        <p class="notice" id="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <a class="site-footer__brand" href="#inicio">ritmo<span>.</span></a>
+          <p>Organiza el trabajo. Haz espacio para lo importante.</p>
+          <nav class="site-footer__links" aria-label="Enlaces del portafolio">
+            <a href="../../terminos.html">Términos y condiciones</a>
+            <a class="site-footer__projects-link" href="../../proyectos.html">Ver más proyectos <span aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <template id="task-template">
+      <article class="task-card" draggable="true">
+        <div class="task-card__topline">
+          <span class="priority-badge"></span>
+          <div class="task-card__actions">
+            <button class="icon-button task-edit" type="button" aria-label="Editar tarea" title="Editar tarea">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="m14 5 5 5M4 20l4.3-.9L19 8.4a2.1 2.1 0 0 0-3-3L5.3 16.1 4 20Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button class="icon-button task-delete" type="button" aria-label="Eliminar tarea" title="Eliminar tarea">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <h4 class="task-card__title"></h4>
+        <p class="task-card__description"></p>
+        <div class="task-card__footer">
+          <span class="task-card__date"></span>
+          <label class="task-move-label">
+            <span class="sr-only">Estado de la tarea</span>
+            <select class="task-move" aria-label="Cambiar estado de la tarea">
+              <option value="todo">Por hacer</option>
+              <option value="progress">En progreso</option>
+              <option value="done">Completada</option>
+            </select>
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+      <form class="task-form" id="task-form">
+        <header class="task-form__header">
+          <div>
+            <p class="eyebrow">DETALLES DE LA TAREA</p>
+            <h2 id="dialog-title">Nueva tarea</h2>
+          </div>
+          <button class="icon-button dialog-close" type="button" aria-label="Cerrar formulario" title="Cerrar">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </header>
+        <label class="form-field">
+          <span>Nombre de la tarea <span aria-hidden="true">*</span></span>
+          <input id="task-title" name="title" type="text" maxlength="80" placeholder="Ej. Preparar propuesta" required autocomplete="off" />
+          <small>Un título claro te ayuda a empezar.</small>
+        </label>
+        <label class="form-field">
+          <span>Descripción <span class="form-field__optional">Opcional</span></span>
+          <textarea id="task-description" name="description" rows="3" maxlength="240" placeholder="Añade un poco de contexto..."></textarea>
+        </label>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Prioridad</span>
+            <select id="task-priority" name="priority">
+              <option value="medium">Media</option>
+              <option value="high">Alta</option>
+              <option value="low">Baja</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Estado</span>
+            <select id="task-status" name="status">
+              <option value="todo">Por hacer</option>
+              <option value="progress">En progreso</option>
+              <option value="done">Completada</option>
+            </select>
+          </label>
+        </div>
+        <footer class="task-form__footer">
+          <button class="button button--quiet" type="button" data-dialog-cancel>Cancelar</button>
+          <button class="button button--primary" type="submit" id="save-task">Guardar tarea</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>
