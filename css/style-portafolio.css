@@ -936,6 +936,9 @@ main {
 .contact-methods { position: relative; z-index: 1; grid-column: 1; grid-row: 2; display: grid; width: min(100%, 500px); gap: 11px; }
 .contact-method { display: grid; gap: 7px; padding: 14px 16px; border: 1px solid rgba(20, 23, 17, .24); background: rgba(20, 23, 17, .045); color: var(--home-ink); transition: background 160ms ease, border-color 160ms ease; }
 a.contact-method:hover { border-color: rgba(20, 23, 17, .55); background: rgba(20, 23, 17, .08); }
+.contact-method-heading { display: flex; align-items: center; gap: 9px; }
+.contact-method-icon { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(20, 23, 17, .22); border-radius: 3px; color: #141711; }
+.contact-method-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .contact-method-label { color: #4d5832; font-size: .55rem; font-weight: 700; letter-spacing: .12em; }
 .contact-method strong, .contact-number { color: var(--home-ink); font-size: clamp(.9rem, 1.2vw, 1.1rem); font-weight: 700; letter-spacing: -.025em; }
 .contact-number:hover { text-decoration: underline; text-underline-offset: 3px; }

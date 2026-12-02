@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title description">
+  <title id="title">Vista previa de Clima</title>
+  <desc id="description">Panel meteorológico con el clima actual en Ciudad de México y un gráfico de temperaturas para siete días.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f9fd"/>
+      <stop offset="1" stop-color="#edf0f8"/>
+    </linearGradient>
+    <linearGradient id="weather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4d63df"/>
+      <stop offset="1" stop-color="#8298f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="560" fill="url(#background)"/>
+  <rect x="34" y="24" width="892" height="54" rx="16" fill="#fff"/>
+  <rect x="52" y="36" width="30" height="30" rx="10" fill="url(#weather)"/>
+  <circle cx="67" cy="51" r="7" fill="#ffe59a"/>
+  <text x="92" y="51" fill="#172033" font-family="Arial, sans-serif" font-size="16" font-weight="700">clima.</text>
+  <text x="92" y="65" fill="#778198" font-family="Arial, sans-serif" font-size="8">Tu pronóstico de un vistazo</text>
+  <rect x="278" y="35" width="390" height="32" rx="12" fill="#f8f9fc" stroke="#e7eaf1"/>
+  <circle cx="296" cy="51" r="5" fill="none" stroke="#9ba5b8" stroke-width="2"/>
+  <path d="m300 55 4 4" stroke="#9ba5b8" stroke-width="2" stroke-linecap="round"/>
+  <text x="314" y="55" fill="#9ba5b8" font-family="Arial, sans-serif" font-size="10">Busca una ciudad...</text>
+  <text x="43" y="113" fill="#5268e8" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">PANEL METEOROLÓGICO</text>
+  <text x="43" y="143" fill="#172033" font-family="Arial, sans-serif" font-size="25" font-weight="700">El tiempo, más claro.</text>
+  <rect x="42" y="164" width="624" height="218" rx="24" fill="url(#weather)"/>
+  <text x="66" y="197" fill="#eef1ff" font-family="Arial, sans-serif" font-size="12">Ciudad de México, México</text>
+  <text x="66" y="224" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="700">Ciudad de México</text>
+  <circle cx="102" cy="300" r="28" fill="#ffe59a"/>
+  <text x="146" y="306" fill="#fff" font-family="Arial, sans-serif" font-size="70" font-weight="600">22°</text>
+  <text x="149" y="333" fill="#f5f6ff" font-family="Arial, sans-serif" font-size="12">Parcialmente nublado</text>
+  <rect x="359" y="251" width="132" height="51" rx="13" fill="#fff" opacity=".96"/>
+  <text x="374" y="271" fill="#778198" font-family="Arial, sans-serif" font-size="9">Sensación</text>
+  <text x="374" y="289" fill="#172033" font-family="Arial, sans-serif" font-size="14" font-weight="700">24°</text>
+  <rect x="502" y="251" width="140" height="51" rx="13" fill="#fff" opacity=".96"/>
+  <text x="517" y="271" fill="#778198" font-family="Arial, sans-serif" font-size="9">Humedad</text>
+  <text x="517" y="289" fill="#172033" font-family="Arial, sans-serif" font-size="14" font-weight="700">48%</text>
+  <rect x="359" y="312" width="132" height="51" rx="13" fill="#fff" opacity=".96"/>
+  <text x="374" y="332" fill="#778198" font-family="Arial, sans-serif" font-size="9">Viento</text>
+  <text x="374" y="350" fill="#172033" font-family="Arial, sans-serif" font-size="14" font-weight="700">8 km/h</text>
+  <rect x="502" y="312" width="140" height="51" rx="13" fill="#fff" opacity=".96"/>
+  <text x="517" y="332" fill="#778198" font-family="Arial, sans-serif" font-size="9">Precipitación</text>
+  <text x="517" y="350" fill="#172033" font-family="Arial, sans-serif" font-size="14" font-weight="700">10%</text>
+  <rect x="687" y="164" width="231" height="218" rx="22" fill="#fff"/>
+  <text x="706" y="191" fill="#172033" font-family="Arial, sans-serif" font-size="13" font-weight="700">Tus ubicaciones</text>
+  <text x="706" y="220" fill="#5268e8" font-family="Arial, sans-serif" font-size="11" font-weight="700">♡  Favoritos</text>
+  <rect x="704" y="232" width="197" height="38" rx="12" fill="#f6f7fc"/>
+  <circle cx="722" cy="251" r="7" fill="#e3e8ff"/>
+  <text x="739" y="249" fill="#172033" font-family="Arial, sans-serif" font-size="9" font-weight="700">Madrid</text>
+  <text x="739" y="261" fill="#778198" font-family="Arial, sans-serif" font-size="7">España</text>
+  <text x="706" y="294" fill="#778198" font-family="Arial, sans-serif" font-size="11" font-weight="700">◷  Recientes</text>
+  <rect x="704" y="306" width="197" height="38" rx="12" fill="#f6f7fc"/>
+  <circle cx="722" cy="325" r="7" fill="#e3e8ff"/>
+  <text x="739" y="323" fill="#172033" font-family="Arial, sans-serif" font-size="9" font-weight="700">Ciudad de México</text>
+  <text x="739" y="335" fill="#778198" font-family="Arial, sans-serif" font-size="7">México</text>
+  <rect x="42" y="398" width="876" height="132" rx="22" fill="#fff"/>
+  <text x="62" y="425" fill="#172033" font-family="Arial, sans-serif" font-size="13" font-weight="700">Pronóstico de 7 días</text>
+  <text x="62" y="442" fill="#778198" font-family="Arial, sans-serif" font-size="9">Temperatura y probabilidad de lluvia</text>
+  <path d="M78 493 C135 487 156 478 200 481 S268 465 325 470 S390 476 450 459 S530 465 575 454 S654 463 705 445 S785 452 858 435" fill="none" stroke="#5268e8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 509 C140 505 159 500 200 503 S270 492 325 497 S398 501 450 490 S526 495 575 482 S656 494 705 480 S790 489 858 474" fill="none" stroke="#58b8e4" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#5268e8">
+    <circle cx="78" cy="493" r="4"/><circle cx="200" cy="481" r="4"/><circle cx="325" cy="470" r="4"/>
+    <circle cx="450" cy="459" r="4"/><circle cx="575" cy="454" r="4"/><circle cx="705" cy="445" r="4"/><circle cx="858" cy="435" r="4"/>
+  </g>
+</svg>

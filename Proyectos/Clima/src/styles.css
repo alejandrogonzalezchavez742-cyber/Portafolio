@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: #fff;
+  background: #5268e8;
+}
+
+html.dark {
+  color-scheme: dark;
+  background: #0b1020;
+}
+
+html.dark body,
+html.dark #root > .min-h-screen {
+  background-color: #0b1020;
+  color: #e7eaf3;
+}
+
+html.dark header {
+  border-color: #263249;
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+html.dark .bg-white {
+  background-color: #111a2d;
+}
+
+html.dark section[aria-labelledby="current-weather-title"] .bg-white {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+html.dark section[aria-labelledby="current-weather-title"] .bg-slate-50 {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+html.dark section[aria-labelledby="current-weather-title"] .bg-slate-50 .text-ink {
+  color: #172033;
+}
+
+html.dark section[aria-labelledby="current-weather-title"] .bg-slate-50 .text-muted,
+html.dark section[aria-labelledby="current-weather-title"] .bg-slate-50 .text-slate-400 {
+  color: #647087;
+}
+
+html.dark .bg-slate-50 {
+  background-color: #182338;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #26334a;
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/70 {
+  background-color: #222b53;
+}
+
+html.dark .bg-rose-50 {
+  background-color: #351c2b;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: #15342e;
+}
+
+html.dark .text-ink {
+  color: #e7eaf3;
+}
+
+html.dark .text-muted,
+html.dark .text-slate-500 {
+  color: #a7b0c2;
+}
+
+html.dark .text-slate-400 {
+  color: #8d99af;
+}
+
+html.dark .text-rose-500,
+html.dark .text-rose-600,
+html.dark .text-rose-800 {
+  color: #fda4af;
+}
+
+html.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200 {
+  border-color: #263249;
+}
+
+html.dark footer {
+  border-color: #263249;
+}
+
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #202b40;
+}
+
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #26334a;
+}
+
+html.dark .hover\:bg-indigo-100:hover {
+  background-color: #303b69;
+}
+
+html.dark .hover\:text-ink:hover {
+  color: #f5f7ff;
+}
