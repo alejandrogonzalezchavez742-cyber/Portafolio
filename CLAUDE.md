@@ -25,7 +25,7 @@ El sitio está publicado en producción en https://pinguin-dev.netlify.app. Netl
 - No inventes datos personales, enlaces, certificados, resultados ni capacidades. Si un cambio requiere información ausente, deja el contenido existente o pregunta al usuario.
 - Al editar recursos, comprueba que las rutas y nombres respeten mayúsculas, minúsculas y espacios tal como aparecen en el repositorio: Netlify distingue mayúsculas y minúsculas, Windows no.
 - Si editas `css/proyectos.css`, incrementa el `?v=` de su `<link>` en `proyectos.html` para forzar la recarga en caché.
-- Si añades o renombras una página o demo, actualiza `sitemap.xml` con la URL absoluta `https://pinguin-dev.netlify.app/...`. Las etiquetas Open Graph/Twitter (imagen `assets/og-ach.png`) solo están en `index.html`.
+- Si añades o renombras una página o demo, actualiza `sitemap.xml` con la URL absoluta `https://pinguin-dev.netlify.app/...` y dale a la página su `<meta name="description">` y su `<link rel="canonical">` con esa misma URL. Si cambias el contenido de una página, actualiza su `<lastmod>`. Las etiquetas Open Graph/Twitter (imagen `assets/og-ach.png`) solo están en `index.html`.
 - Codificación: todo es UTF-8, pero `index.html`, `about.html`, `js/contact-copy.js`, `README.md` y `CLAUDE.md` llevan BOM y el resto no. No añadas ni quites el BOM ni reescribas archivos completos como efecto secundario; prefiere ediciones puntuales.
 
 ## Comandos y validación
