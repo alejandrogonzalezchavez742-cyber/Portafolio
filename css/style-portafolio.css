@@ -923,6 +923,8 @@ main {
 .form-submit { width: 100%; border: 0; cursor: pointer; background: #d4f36a; color: #141711; }
 .form-submit:hover { background: #e1ff8a; }
 .form-note { color: #9ca493; font-size: .63rem; line-height: 1.5; }
+.form-note a { color: #d4f36a; text-decoration: underline; text-underline-offset: 2px; }
+.form-note a:focus-visible { outline: 2px solid #d4f36a; outline-offset: 3px; }
 @media (max-width: 700px) {
     .contact-section { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 26px; }
     .contact-copy, .contact-actions, .contact-form { grid-column: 1; grid-row: auto; }

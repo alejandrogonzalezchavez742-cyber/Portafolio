@@ -12,6 +12,18 @@ const PRIORITY_LABELS = {
   medium: "Media",
   low: "Baja",
 };
+const PRIORITY_FILTER_LABELS = {
+  all: "Todas las prioridades",
+  high: "Prioridad alta",
+  medium: "Prioridad media",
+  low: "Prioridad baja",
+};
+const EMPTY_MESSAGES = {
+  todo: "Nada pendiente. Buen momento para planificar.",
+  progress: "Todavía no hay nada en marcha.",
+  done: "Tus logros aparecerán aquí.",
+};
+const NO_MATCH_MESSAGE = "No hay tareas que coincidan con esta búsqueda.";
 const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
 const VALID_STATUSES = new Set(Object.keys(STATUS_LABELS));
 const VALID_PRIORITIES = new Set(Object.keys(PRIORITY_LABELS));
@@ -30,11 +42,16 @@ const themeToggle = document.querySelector("#theme-toggle");
 const notice = document.querySelector("#notice");
 const searchInput = document.querySelector("#task-search");
 const priorityFilter = document.querySelector("#priority-filter");
+const priorityFilterTrigger = document.querySelector("#priority-filter-trigger");
+const priorityFilterMenu = document.querySelector("#priority-filter-menu");
+const priorityFilterOptions = [...priorityFilterMenu.querySelectorAll("[data-priority]")];
 const themeColor = document.querySelector("#theme-color");
 
 let editingTaskId = null;
 let draggedTaskId = null;
 let noticeTimer = 0;
+let priorityMenuTimer = 0;
+let selectedPriority = "all";
 let tasks = loadTasks();
 
 function isTask(value) {
@@ -120,6 +137,47 @@ function showNotice(message, isError = false, duration = 3000) {
   }, duration);
 }
 
+function openPriorityMenu() {
+  window.clearTimeout(priorityMenuTimer);
+  priorityFilterMenu.hidden = false;
+  priorityFilterMenu.inert = false;
+  priorityFilter.classList.add("is-open");
+  priorityFilterMenu.setAttribute("aria-hidden", "false");
+  priorityFilterTrigger.setAttribute("aria-expanded", "true");
+  priorityFilterOptions.find((option) => option.dataset.priority === selectedPriority)?.focus();
+
+  window.requestAnimationFrame(() => {
+    if (priorityFilterTrigger.getAttribute("aria-expanded") !== "true") return;
+    priorityFilterMenu.classList.add("is-open");
+  });
+}
+
+function closePriorityMenu(restoreFocus = false) {
+  window.clearTimeout(priorityMenuTimer);
+  priorityFilterTrigger.setAttribute("aria-expanded", "false");
+  priorityFilterMenu.setAttribute("aria-hidden", "true");
+  priorityFilterMenu.inert = true;
+  priorityFilter.classList.remove("is-open");
+  priorityFilterMenu.classList.remove("is-open");
+  priorityMenuTimer = window.setTimeout(() => {
+    priorityFilterMenu.hidden = true;
+  }, 180);
+
+  if (restoreFocus) priorityFilterTrigger.focus();
+}
+
+function selectPriority(priority) {
+  if (priority !== "all" && !VALID_PRIORITIES.has(priority)) return;
+
+  selectedPriority = priority;
+  priorityFilter.querySelector(".priority-filter__trigger-label").textContent = PRIORITY_FILTER_LABELS[priority];
+  priorityFilterOptions.forEach((option) => {
+    option.setAttribute("aria-checked", String(option.dataset.priority === priority));
+  });
+  closePriorityMenu(true);
+  renderTasks();
+}
+
 function createTaskId() {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
@@ -139,7 +197,6 @@ function formatCreatedDate(dateValue) {
 
 function getVisibleTasks(status) {
   const query = searchInput.value.trim().toLocaleLowerCase("es");
-  const selectedPriority = priorityFilter.value;
 
   return tasks
     .filter((task) => task.status === status)
@@ -185,22 +242,19 @@ function renderTasks() {
     const emptyState = board.querySelector(`[data-empty-for="${status}"]`);
     const visibleTasks = getVisibleTasks(status);
     const fragment = document.createDocumentFragment();
+    const hasTasksInStatus = tasks.some((task) => task.status === status);
+    const hasActiveFilters = searchInput.value.trim().length > 0 || selectedPriority !== "all";
 
     visibleTasks.forEach((task) => fragment.append(createTaskCard(task)));
     list.replaceChildren(fragment);
     visibleTotal[status] = visibleTasks.length;
     board.querySelector(`[data-count-for="${status}"]`).textContent = String(visibleTasks.length);
     emptyState.hidden = visibleTasks.length > 0;
-
-    if (visibleTasks.length === 0 && tasks.some((task) => task.status === status)) {
-      emptyState.textContent = "No hay tareas que coincidan con esta búsqueda.";
-    } else {
-      emptyState.textContent = {
-        todo: "Nada pendiente. Buen momento para planificar.",
-        progress: "Todavía no hay nada en marcha.",
-        done: "Tus logros aparecerán aquí.",
-      }[status];
-    }
+    emptyState.querySelector(".column-empty__message").textContent = hasTasksInStatus && visibleTasks.length === 0
+      ? NO_MATCH_MESSAGE
+      : EMPTY_MESSAGES[status];
+    const createTaskButton = emptyState.querySelector(".column-empty__action");
+    if (createTaskButton) createTaskButton.hidden = hasTasksInStatus || hasActiveFilters;
   }
 
   document.querySelector("#total-count").textContent = String(tasks.length);
@@ -338,7 +392,53 @@ board.addEventListener("change", (event) => {
 });
 
 searchInput.addEventListener("input", renderTasks);
-priorityFilter.addEventListener("change", renderTasks);
+priorityFilterTrigger.addEventListener("click", () => {
+  if (priorityFilterTrigger.getAttribute("aria-expanded") === "true") {
+    closePriorityMenu();
+  } else {
+    openPriorityMenu();
+  }
+});
+
+priorityFilterTrigger.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  event.preventDefault();
+  openPriorityMenu();
+});
+
+priorityFilterMenu.addEventListener("click", (event) => {
+  const option = event.target.closest("[data-priority]");
+  if (option) selectPriority(option.dataset.priority);
+});
+
+priorityFilterMenu.addEventListener("keydown", (event) => {
+  const currentIndex = priorityFilterOptions.indexOf(event.target.closest("[data-priority]"));
+  if (currentIndex === -1) return;
+
+  let nextIndex = currentIndex;
+  if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % priorityFilterOptions.length;
+  else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + priorityFilterOptions.length) % priorityFilterOptions.length;
+  else if (event.key === "Home") nextIndex = 0;
+  else if (event.key === "End") nextIndex = priorityFilterOptions.length - 1;
+  else if (event.key === "Escape") {
+    event.preventDefault();
+    closePriorityMenu(true);
+    return;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  priorityFilterOptions[nextIndex].focus();
+});
+
+document.addEventListener("pointerdown", (event) => {
+  if (!priorityFilter.contains(event.target)) closePriorityMenu();
+});
+
+document.addEventListener("focusin", (event) => {
+  if (!priorityFilter.contains(event.target)) closePriorityMenu();
+});
 
 board.addEventListener("dragstart", (event) => {
   const card = event.target.closest(".task-card");

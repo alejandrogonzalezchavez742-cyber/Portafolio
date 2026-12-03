@@ -18,6 +18,10 @@
   --medium-bg: #f7efdf;
   --low: #39785e;
   --low-bg: #e7f1eb;
+  --priority-menu-surface: #ffffff;
+  --priority-menu-border: #e2e7e2;
+  --priority-menu-hover: #f0f2ef;
+  --priority-menu-active: #e6eee8;
   --shadow: 0 14px 36px rgba(34, 52, 42, 0.07);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -47,6 +51,10 @@ html[data-theme="dark"] {
   --medium-bg: #433722;
   --low: #98d7b4;
   --low-bg: #243d30;
+  --priority-menu-surface: #18221d;
+  --priority-menu-border: #2c3b33;
+  --priority-menu-hover: #202e26;
+  --priority-menu-active: #24352b;
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
 }
 
@@ -113,6 +121,16 @@ textarea,
 select {
   min-width: 0;
   color: var(--ink);
+}
+
+option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+option:checked {
+  background-color: var(--brand);
+  color: var(--page);
 }
 
 input::placeholder,
@@ -326,14 +344,15 @@ html[data-theme="dark"] .theme-toggle__moon {
 
 .overview-card {
   display: grid;
-  min-height: 104px;
+  min-height: 88px;
   grid-template-columns: 1fr auto;
   align-content: center;
   gap: 3px 14px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--surface);
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line));
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--brand-soft) 28%, var(--surface)));
+  box-shadow: 0 4px 14px rgba(20, 35, 26, 0.035);
 }
 
 .overview-card__label {
@@ -398,8 +417,7 @@ html[data-theme="dark"] .theme-toggle__moon {
   gap: 9px;
 }
 
-.search-field,
-.filter-field {
+.search-field {
   position: relative;
   display: flex;
   min-height: 42px;
@@ -422,8 +440,7 @@ html[data-theme="dark"] .theme-toggle__moon {
   color: var(--muted);
 }
 
-.search-field input,
-.filter-field select {
+.search-field input {
   width: 100%;
   height: 40px;
   border: 0;
@@ -432,23 +449,162 @@ html[data-theme="dark"] .theme-toggle__moon {
   font-size: 13px;
 }
 
-.search-field input:focus-visible,
-.filter-field select:focus-visible {
+.search-field input:focus-visible {
   outline: none;
 }
 
-.search-field:focus-within,
-.filter-field:focus-within {
+.search-field:focus-within {
   outline: 3px solid color-mix(in srgb, var(--brand) 24%, transparent);
   outline-offset: 1px;
 }
 
-.filter-field {
-  min-width: 172px;
-  padding: 0 11px;
+.priority-filter {
+  position: relative;
+  z-index: 1;
+  width: 190px;
+  flex: 0 0 auto;
 }
 
-.filter-field select,
+.priority-filter.is-open {
+  z-index: 15;
+}
+
+.priority-filter__trigger {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+  transition: transform 140ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+.priority-filter__trigger[aria-expanded="true"] {
+  border-color: var(--brand);
+}
+
+.priority-filter__trigger-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priority-filter__trigger > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: transform 160ms var(--ease-out);
+}
+
+.priority-filter__trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.priority-filter__menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max(220px, 100%);
+  padding: 6px;
+  border: 1px solid var(--priority-menu-border);
+  border-radius: 12px;
+  background: var(--priority-menu-surface);
+  box-shadow: 0 14px 32px rgba(12, 21, 16, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-5px) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity 150ms ease,
+    transform 180ms var(--ease-out),
+    visibility 0s linear 180ms;
+  visibility: hidden;
+}
+
+.priority-filter__menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 150ms ease,
+    transform 180ms var(--ease-out),
+    visibility 0s;
+  visibility: visible;
+}
+
+.priority-filter__option {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+  grid-template-columns: 9px 1fr 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+  transition: transform 140ms var(--ease-out), background-color 120ms ease, color 120ms ease;
+}
+
+.priority-filter__option[aria-checked="true"] {
+  background: var(--priority-menu-active);
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.priority-filter__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.priority-filter__dot--all {
+  background: var(--muted);
+}
+
+.priority-filter__dot--high {
+  background: var(--high);
+}
+
+.priority-filter__dot--medium {
+  background: var(--medium);
+}
+
+.priority-filter__dot--low {
+  background: var(--low);
+}
+
+.priority-filter__check {
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+}
+
+.priority-filter__option[aria-checked="true"] .priority-filter__check {
+  opacity: 1;
+}
+
+.priority-filter__trigger:focus-visible,
+.priority-filter__option:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.button,
 .task-move,
 .form-field select {
   cursor: pointer;
@@ -721,8 +877,14 @@ html[data-theme="dark"] .theme-toggle__moon {
 }
 
 .column-empty {
+  display: flex;
+  min-height: 174px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   margin: 0;
-  padding: 16px 10px;
+  padding: 18px 12px;
   border: 1px dashed var(--line-strong);
   border-radius: 11px;
   color: var(--muted);
@@ -731,8 +893,35 @@ html[data-theme="dark"] .theme-toggle__moon {
   text-align: center;
 }
 
-.column-empty[hidden] {
+.column-empty[hidden],
+.column-empty__action[hidden] {
   display: none;
+}
+
+.column-empty__icon {
+  width: 27px;
+  height: 27px;
+  color: color-mix(in srgb, var(--brand) 70%, var(--muted));
+  opacity: 0.78;
+}
+
+.column-empty__message {
+  max-width: 230px;
+  margin: 0;
+}
+
+.column-empty__action {
+  min-height: 36px;
+  margin-top: 2px;
+  padding-inline: 11px;
+  border-color: var(--line);
+  font-size: 11px;
+}
+
+.column-empty__action svg {
+  width: 15px;
+  height: 15px;
+  color: var(--brand);
 }
 
 .storage-note {
@@ -957,9 +1146,14 @@ html[data-theme="dark"] .theme-toggle__moon {
 @media (hover: hover) and (pointer: fine) {
   .theme-toggle:hover,
   .button--quiet:hover,
-  .icon-button:hover {
+  .icon-button:hover,
+  .priority-filter__trigger:hover {
     border-color: var(--line-strong);
     background-color: var(--surface-muted);
+  }
+
+  .priority-filter__option:hover {
+    background-color: var(--priority-menu-hover);
   }
 
   .button--primary:hover {
@@ -982,7 +1176,9 @@ html[data-theme="dark"] .theme-toggle__moon {
 
 .button:active,
 .theme-toggle:active,
-.icon-button:active {
+.icon-button:active,
+.priority-filter__trigger:active,
+.priority-filter__option:active {
   transform: scale(0.97);
 }
 
@@ -1035,6 +1231,7 @@ html[data-theme="dark"] .theme-toggle__moon {
 
   .overview-card {
     min-height: 90px;
+    min-height: 78px;
     grid-template-columns: 1fr;
     gap: 4px;
     padding: 13px;
@@ -1064,12 +1261,14 @@ html[data-theme="dark"] .theme-toggle__moon {
     grid-column: 1 / -1;
   }
 
-  .filter-field {
-    min-width: 0;
+  .priority-filter {
+    width: 100%;
   }
 
-  .filter-field select {
-    font-size: 12px;
+  .priority-filter__menu {
+    right: auto;
+    left: 0;
+    max-width: calc(100vw - 24px);
   }
 
   .button--primary {
@@ -1153,7 +1352,8 @@ html[data-theme="dark"] .theme-toggle__moon {
 
 @media (pointer: coarse) {
   .search-field input,
-  .filter-field select,
+  .priority-filter__trigger,
+  .priority-filter__option,
   .task-move,
   .form-field input,
   .form-field textarea,
