@@ -2,15 +2,18 @@
 
 ## Resumen del proyecto
 
-Portafolio personal de Alejandro González Chávez, escrito principalmente en español. El sitio principal es estático y está construido con HTML y CSS sin un framework o gestor de paquetes identificado. El repositorio también contiene demos y ejercicios independientes dentro de `Proyectos/`.
+Portafolio personal de Alejandro González Chávez, escrito principalmente en español. El sitio principal es estático (HTML, CSS y JavaScript vanilla en `js/`), sin framework. El repositorio también contiene demos independientes dentro de `Proyectos/`.
+
+El sitio está publicado en producción en https://pinguin-dev.netlify.app. Netlify publica la raíz del repo (`publish = "."`) y en cada deploy ejecuta el build de `Proyectos/Clima` (ver `netlify.toml`). Todo lo que se sube a `main` queda público.
 
 ## Estructura
 
-- `index.html`, `about.html`, `proyectos.html`, `certificados.html`: páginas del portafolio principal.
-- `css/`: hojas de estilo del sitio principal.
-- `style.css`: estilos de una versión anterior o página auxiliar; identifica sus referencias antes de editarlo.
-- `img/`, `assets/`: imágenes y recursos del portafolio.
-- `Proyectos/Culturama/`, `Proyectos/Pro_Fokus/`, `Proyectos/Pro_music/`, `Proyectos/Pro_video/`: proyectos de demostración con sus propios archivos y recursos.
+- `index.html`, `about.html`, `proyectos.html`, `certificados.html`, `aviso-privacidad.html`, `terminos.html`: páginas del portafolio. Todas usan `css/style-portafolio.css`.
+- `sitemap.xml`, `robots.txt`, `googled5fde0670b07f70b.html` y la meta `google-site-verification` de `index.html`: SEO y verificación de Google Search Console. No borres ni renombres los archivos de verificación.
+- Demos en `Proyectos/` (algunas tienen README propio; `Pro_music` tiene su propio `CLAUDE.md`):
+  - `Clima`: React + Vite + Tailwind. Se compila con `npm --prefix Proyectos/Clima run build`, y el portafolio enlaza `Proyectos/Clima/dist/index.html`. `dist/` está versionado.
+  - `Pro_music`: TypeScript. `src/ts/` compila a `src/js/` (versionado) con `npm run build`. No edites a mano `src/js/`.
+  - `Culturama`, `Pro_Fokus`, `Pro_video`, `Ritmo`: HTML/CSS/JS sin build.
 
 ## Forma de trabajar
 
@@ -20,12 +23,14 @@ Portafolio personal de Alejandro González Chávez, escrito principalmente en es
 - Conserva el estilo visual, la navegación y la estructura existentes; evita introducir dependencias o herramientas de build sin necesidad.
 - Mantén las páginas adaptables y semánticas. Usa etiquetas HTML adecuadas, textos alternativos útiles y enlaces con atributos seguros cuando abran otra pestaña.
 - No inventes datos personales, enlaces, certificados, resultados ni capacidades. Si un cambio requiere información ausente, deja el contenido existente o pregunta al usuario.
-- Al editar recursos, comprueba que las rutas y nombres respeten mayúsculas, minúsculas y espacios tal como aparecen en el repositorio.
-- Algunos archivos existentes parecen mostrar caracteres mal codificados. Comprueba la codificación antes de guardar; evita convertir o reescribir archivos completos como efecto secundario.
+- Al editar recursos, comprueba que las rutas y nombres respeten mayúsculas, minúsculas y espacios tal como aparecen en el repositorio: Netlify distingue mayúsculas y minúsculas, Windows no.
+- Si editas `css/proyectos.css`, incrementa el `?v=` de su `<link>` en `proyectos.html` para forzar la recarga en caché.
+- Si añades o renombras una página o demo, actualiza `sitemap.xml` con la URL absoluta `https://pinguin-dev.netlify.app/...` y dale a la página su `<meta name="description">` y su `<link rel="canonical">` con esa misma URL. Si cambias el contenido de una página, actualiza su `<lastmod>`. Las etiquetas Open Graph/Twitter (imagen `assets/og-ach.png`) solo están en `index.html`.
+- Codificación: todo es UTF-8, pero `index.html`, `about.html`, `js/contact-copy.js`, `README.md` y `CLAUDE.md` llevan BOM y el resto no. No añadas ni quites el BOM ni reescribas archivos completos como efecto secundario; prefiere ediciones puntuales.
 
 ## Comandos y validación
 
-No se detectó un `package.json` ni una configuración de build en la raíz. No asumas que existen comandos de test o build. Para cambios en HTML/CSS, inspecciona el diff y confirma que las referencias a recursos sigan siendo válidas. Abre la página en un navegador si el entorno ofrece esa posibilidad.
+No hay `package.json` en la raíz ni tests. Para cambios en HTML/CSS, inspecciona el diff y confirma que las referencias a recursos sigan siendo válidas. Para probar en navegador, sirve el repo por HTTP (`python -m http.server 8000`): `Ritmo`, `Pro_video` y `Clima` no funcionan con `file://`. Tras subir a `main`, puedes comprobar el resultado en https://pinguin-dev.netlify.app.
 
 ## Git
 
