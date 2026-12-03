@@ -104,119 +104,9 @@ main {
     gap: 64px;
 }
 
-.hero {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 64px;
-}
 
-.hero-texto {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.hero-rol {
-    color: var(--accent);
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    font-size: 0.9rem;
-}
-
-.hero h1 {
-    font-size: clamp(2.8rem, 4vw, 4.8rem);
-    line-height: 1.05;
-    font-family: var(--font-display);
-    letter-spacing: -0.04em;
-}
-
-.hero h1 strong {
-    color: var(--accent);
-}
-
-.hero-texto p {
-    max-width: 680px;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-    line-height: 1.85;
-}
-
-.hero-botones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-.boton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 180px;
-    padding: 14px 24px;
-    border-radius: 999px;
-    font-weight: 700;
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.boton-principal {
-    background: var(--accent);
-    color: #050816;
-}
-
-.boton-secundario {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.boton:hover {
-    transform: translateY(-2px);
-}
-
-
-
-.hero-destacados {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(140px, 1fr));
-    gap: 16px;
-}
-
-.hero-destacados div {
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
-}
-
-.hero-destacados strong {
-    display: block;
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-    color: var(--text-primary);
-}
-
-.hero-destacados span {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-
-.hero-imagen {
-    display: flex;
-    justify-content: center;
-}
-
-.hero-imagen img {
-    width: min(100%, 520px);
-    border-radius: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: var(--shadow);
-}
 
 .servicios,
-.acerca,
 .contacto {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -226,14 +116,12 @@ main {
 }
 
 .servicios h2,
-.acerca h2,
 .contacto h2 {
     font-size: 2rem;
     margin-bottom: 18px;
 }
 
 .servicios p,
-.acerca p,
 .contacto p {
     color: var(--text-secondary);
     font-size: 1rem;
@@ -267,47 +155,12 @@ main {
     line-height: 1.9;
 }
 
-.acerca ul {
-    margin-top: 24px;
-    display: grid;
-    gap: 12px;
-    list-style: none;
-    padding-left: 0;
-}
-
-.acerca li {
-    position: relative;
-    padding-left: 24px;
-    color: var(--text-secondary);
-    line-height: 1.8;
-}
-
-.acerca li::before {
-    content: '•';
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--accent);
-}
-
 .certificados-list {
     margin-top: 24px;
     display: grid;
     gap: 12px;
     list-style: none;
     padding-left: 0;
-}
-
-.contacto-card {
-    max-width: 760px;
-}
-
-/* Tarjetas de certificados */
-.certificados-cards {
-    margin-top: 18px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
 }
 
 .certificado-card {
@@ -361,17 +214,6 @@ main {
 
 .servicio-seccion { display: block; }
 .servicio-seccion.hidden { display: none; }
-
-.imagen-principal {
-    width: 40%;
-    height: auto;
-    border-radius: 50% 50%;
-    object-fit: cover;
-     object-position: center;
-    aspect-ratio: 1 / 1;
-    border: 4px solid var(--color-terciario);
-    box-shadow: 0 0 20px rgba(34, 212, 253, 0.3); /* Sombra azul */
-}
 
 /* Unificar listas con tarjetas: hace que los elementos de lista tengan aspecto de tarjeta */
 .certificados-list {
@@ -489,29 +331,6 @@ main {
 
 .lightbox-caption { color: var(--text-secondary); font-size: 0.95rem; text-align:center; max-width:90vw; }
 
-.contacto-enlaces {
-    margin-top: 26px;
-    display: grid;
-    gap: 16px;
-}
-
-.contacto-linea {
-    display: inline-flex;
-    align-items: center;
-    padding: 16px 20px;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-primary);
-    font-weight: 600;
-    transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.contacto-linea:hover {
-    background: rgba(34, 212, 253, 0.14);
-    border-color: rgba(34, 212, 253, 0.35);
-}
-
 .footer {
     text-align: center;
     padding: 30px 20px 40px;
@@ -520,14 +339,6 @@ main {
 }
 
 @media (max-width: 1024px) {
-    .hero {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-imagen {
-        order: -1;
-    }
-
     .servicios-grid {
         grid-template-columns: 1fr 1fr;
     }
@@ -549,10 +360,6 @@ main {
         gap: 48px;
     }
 
-    .hero-destacados {
-        grid-template-columns: 1fr;
-    }
-
     .servicios-grid {
         grid-template-columns: 1fr;
     }
@@ -563,26 +370,7 @@ main {
         padding: 18px 4%;
     }
 
-    .proyectos-cta .boton-principal {
-        top: 14px;
-        right: 12px;
-        padding: 10px 14px;
-    }
-
-    .hero-botones {
-        flex-direction: column;
-    }
-
-    .boton {
-        width: 100%;
-    }
-
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
     .servicios,
-    .acerca,
     .contacto {
         padding: 28px;
     }
@@ -698,8 +486,6 @@ main {
 .work-image { position: relative; display: grid; height: clamp(180px, 20vw, 270px); place-items: center; overflow: hidden; background: #292e24; }
 .work-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms cubic-bezier(.23, 1, .32, 1); }
 .work-card:hover .work-image img { transform: scale(1.025); }
-.work-culturama .work-image img { object-fit: contain; padding: 14px; }
-.work-focus .work-image img, .work-video .work-image img { object-fit: cover; }
 .work-open { position: absolute; top: 13px; right: 13px; display: grid; width: 32px; height: 32px; place-items: center; background: var(--home-acid); color: #1a1e15; opacity: 0; transform: translateY(4px); transition: opacity 160ms ease, transform 160ms ease; }
 .work-card:hover .work-open, .work-card:focus-visible .work-open { opacity: 1; transform: translateY(0); }
 .work-meta { display: flex; justify-content: space-between; padding-top: 17px; }
@@ -722,7 +508,6 @@ main {
 .contact-copy h2 { font-size: clamp(2.8rem, 5.3vw, 5.1rem); }
 .contact-copy h2 span { color: #687641; }
 .contact-copy > p:last-child { max-width: 490px; margin-top: 20px; color: #414a2d; font-size: .9rem; line-height: 1.75; }
-.contact-actions { position: relative; z-index: 1; display: grid; justify-items: start; gap: 15px; padding-bottom: 5px; }
 .home-page .button-light { background: var(--home-ink); color: var(--home-paper); }
 .home-page .button-light:hover { background: #303727; }
 .contact-email { color: #414a2d; font-size: .68rem; }
@@ -794,7 +579,6 @@ main {
     .step-index { margin-bottom: 20px; }
     .contact-section { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding: 78px 6%; }
     .contact-copy h2 { font-size: clamp(2.8rem, 11vw, 4.3rem); }
-    .contact-actions { gap: 13px; }
     .contact-index { top: 22px; right: 6%; }
     .contact-orb { right: -180px; bottom: -320px; }
     .home-footer { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 25px 6%; }
@@ -914,7 +698,6 @@ main {
 /* Formulario conectado a Formspree */
 .contact-section { grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); grid-template-rows: auto auto; align-items: start; row-gap: 22px; }
 .contact-copy { grid-column: 1; grid-row: 1; }
-.contact-actions { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 0; }
 .contact-form { position: relative; z-index: 1; grid-column: 2; grid-row: 1 / 3; align-self: center; display: grid; gap: 16px; padding: 25px; background: #141711; color: #f3f4ec; box-shadow: 0 18px 45px rgba(20, 23, 17, .16); }
 .form-field { display: grid; gap: 7px; }
 .form-field label { color: #c4cbb7; font-size: .68rem; font-weight: 600; }
@@ -928,8 +711,7 @@ main {
 .form-note a:focus-visible { outline: 2px solid #d4f36a; outline-offset: 3px; }
 @media (max-width: 700px) {
     .contact-section { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 26px; }
-    .contact-copy, .contact-actions, .contact-form { grid-column: 1; grid-row: auto; }
-    .contact-actions { align-items: flex-start; flex-direction: column; }
+    .contact-copy, .contact-form { grid-column: 1; grid-row: auto; }
     .contact-form { width: 100%; padding: 20px; }
 }
 
