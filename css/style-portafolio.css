@@ -829,6 +829,7 @@ main {
     .hero-copy h1 { font-size: clamp(2.9rem, 10vw, 4.4rem); }
     .hero-visual { min-height: 400px; }
     .flow-outcomes { gap: 8px; margin-left: 44px; }
+    .visual-caption { position: static; margin-top: 16px; }
 }
 @media (max-width: 380px) {
     .hero-visual { min-height: 380px; }
