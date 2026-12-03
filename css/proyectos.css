@@ -209,27 +209,6 @@
     margin-top: 24px;
 }
 
-.project-feature__repo {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 24px;
-    padding: 12px 14px;
-    background: var(--home-acid);
-    color: var(--home-ink);
-    font-size: .73rem;
-    font-weight: 700;
-    transition: background 160ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1);
-}
-
-.project-feature__repo:hover {
-    background: #e1ff8a;
-}
-
-.project-feature__repo:active {
-    transform: scale(.98);
-}
-
 .project-feature__gallery {
     display: grid;
     min-width: 0;
