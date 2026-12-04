@@ -366,6 +366,11 @@ main {
     .contacto {
         padding: 28px;
     }
+
+    .certificados-inline,
+    .otros-certificados {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Landing de servicios */
@@ -391,6 +396,8 @@ main {
 .home-page .header-menu-link:hover { color: var(--home-acid); }
 .header-cta { display: inline-flex; gap: 12px; align-items: center; padding: 11px 16px; border: 1px solid rgba(212, 243, 106, .5); border-radius: 3px; color: var(--home-acid); font-size: .8rem; font-weight: 700; transition: background 160ms ease, color 160ms ease; }
 .header-cta:hover { background: var(--home-acid); color: var(--home-ink); }
+.header-links { display: contents; }
+.menu-toggle { display: none; }
 .home-page main.home-main { display: flex; max-width: none; margin: 0; padding: 0; gap: 0; flex-direction: column; }
 .sales-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(430px, .98fr); align-items: center; gap: clamp(48px, 8vw, 115.2px); max-width: 1440px; width: 100%; min-height: 670px; margin: 0 auto; padding: 52px min(8%, 115.2px) 104px; overflow: hidden; }
 .sales-hero::before { position: absolute; z-index: -1; top: 0; right: -15%; width: 72%; height: 100%; background: radial-gradient(ellipse at center, rgba(212, 243, 106, .085), transparent 68%); content: ''; pointer-events: none; }
@@ -528,8 +535,26 @@ main {
     .home-page .header { padding: 0 5%; }
     .home-page .header-container { min-height: 70px; flex-direction: row; align-items: center; }
     .brand-name { font-size: .82rem; }
-    .home-page .header-menu { width: auto; justify-content: flex-end; gap: 15px; }
-    .home-page .header-menu-link { display: none; }
+    .home-page .header-menu { flex: none; flex-wrap: nowrap; width: auto; justify-content: flex-end; gap: 10px; }
+    .home-page .brand { min-width: 0; }
+    .brand-mark { flex: none; }
+    .menu-toggle { display: inline-grid; flex: none; width: 42px; height: 42px; place-items: center; padding: 0; border: 1px solid var(--home-line); border-radius: 3px; background: transparent; color: var(--home-paper); cursor: pointer; }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; background: currentColor; transition: transform 160ms ease, background 160ms ease; }
+    .menu-toggle span { position: relative; }
+    .menu-toggle span::before, .menu-toggle span::after { position: absolute; left: 0; content: ''; }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+    .menu-abierto .menu-toggle span { background: transparent; }
+    .menu-abierto .menu-toggle span::before { transform: translateY(6px) rotate(45deg); }
+    .menu-abierto .menu-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+    .menu-toggle:focus-visible { outline: 2px solid var(--home-acid); outline-offset: 3px; }
+    .header-links { position: absolute; top: 100%; right: 0; left: 0; display: none; flex-direction: column; padding: 6px 5% 14px; border-bottom: 1px solid var(--home-line); background: var(--home-ink); }
+    .menu-abierto .header-links { display: flex; }
+    .home-page .header-links .header-menu-link { padding: 14px 0; border-bottom: 1px solid var(--home-line); font-size: .95rem; }
+    .home-page .header-links .header-menu-link:last-child { border-bottom: 0; }
+    .contact-form .form-field input, .contact-form .form-field textarea { font-size: 16px; }
+    .home-footer nav a, .home-footer .footer-brand, .text-link, .contact-method-action, .projects-scroll, .about-bottom a { padding-block: 6px; }
+    .home-footer nav a, .home-footer .footer-brand, .projects-scroll { display: inline-block; }
     .header-cta { padding: 10px 12px; font-size: .7rem; }
     .sales-hero { min-height: auto; gap: 43px; padding: 76px 6% 92px; }
     .hero-lede { margin-top: 22px; font-size: .94rem; }
@@ -572,7 +597,7 @@ main {
     .contact-index { top: 22px; right: 6%; }
     .contact-orb { right: -180px; bottom: -320px; }
     .home-footer { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 25px 6%; }
-    .home-footer nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; }
+    .home-footer nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; gap: 2px 18px; }
     .footer-copy { justify-self: end; }
 }
 @media (max-width: 380px) {
@@ -669,7 +694,9 @@ main {
     .about-actions .button-quiet { padding-left: 18px; }
     .about-profile { padding: 22px; }
     .profile-monogram { margin-top: 32px; }
-    .about-bottom { right: 6%; left: 6%; font-size: .48rem; letter-spacing: .07em; }
+    .about-bottom { right: 6%; left: 6%; align-items: center; font-size: .58rem; letter-spacing: .07em; }
+    .about-bottom a { flex: none; font-size: .7rem; white-space: nowrap; }
+    .profile-label { font-size: .64rem; }
     .about-principles { gap: 29px; padding: 76px 6%; }
     .principles-intro h2 { font-size: clamp(2.3rem, 9vw, 3.3rem); }
     .about-contact { align-items: flex-start; flex-direction: column; padding: 68px 6%; }

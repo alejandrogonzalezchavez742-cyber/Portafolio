@@ -26,10 +26,13 @@
         <div class="header-container">
             <a class="brand" href="index.html" aria-label="Alejandro González Chávez, inicio"><span class="brand-mark">ACh</span><span class="brand-name">Alejandro González Chávez</span></a>
             <nav class="header-menu" aria-label="Navegación principal">
-                <a class="header-menu-link" href="index.html#servicios">Servicios</a>
-                <a class="header-menu-link" href="index.html#proyectos">Proyectos</a>
-                <a class="header-menu-link about-current" href="about.html" aria-current="page">Sobre mí</a>
+                <div class="header-links" id="menu-principal">
+                    <a class="header-menu-link" href="index.html#servicios">Servicios</a>
+                    <a class="header-menu-link" href="index.html#proyectos">Proyectos</a>
+                    <a class="header-menu-link about-current" href="about.html" aria-current="page">Sobre mí</a>
+                </div>
                 <a class="header-cta" href="index.html#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
             </nav>
         </div>
     </header>
@@ -71,5 +74,6 @@
         <section class="about-contact"><div><p class="eyebrow">¿Tienes una idea?</p><h2>Construyamos el siguiente paso.</h2></div><a class="button button-light" href="index.html#contacto">Cuéntame qué necesitas <span aria-hidden="true">↗</span></a></section>
     </main>
     <footer class="home-footer"><a class="footer-brand" href="index.html">Alejandro González Chávez</a><span>Desarrollo web e IA aplicada</span><nav aria-label="Enlaces del pie de página"><a href="certificados.html">Certificados</a><a href="proyectos.html">Proyectos</a><a href="index.html#contacto">Contacto</a><a href="terminos.html">Términos y condiciones</a></nav><span class="footer-copy">© 2026</span></footer>
+    <script src="./js/menu.js" defer></script>
 </body>
 </html>

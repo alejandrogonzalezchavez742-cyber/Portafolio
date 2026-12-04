@@ -26,10 +26,13 @@
         <div class="header-container">
             <a class="brand" href="index.html" aria-label="Alejandro González Chávez, inicio"><span class="brand-mark">ACh</span><span class="brand-name">Alejandro González Chávez</span></a>
             <nav class="header-menu" aria-label="Navegación principal">
-                <a class="header-menu-link" href="index.html">Inicio</a>
-                <a class="header-menu-link" href="index.html#servicios">Servicios</a>
-                <a class="header-menu-link" href="proyectos.html">Proyectos</a>
+                <div class="header-links" id="menu-principal">
+                    <a class="header-menu-link" href="index.html">Inicio</a>
+                    <a class="header-menu-link" href="index.html#servicios">Servicios</a>
+                    <a class="header-menu-link" href="proyectos.html">Proyectos</a>
+                </div>
                 <a class="header-cta" href="index.html#contacto">Contacto <span aria-hidden="true">↗</span></a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
             </nav>
         </div>
     </header>
@@ -122,5 +125,6 @@
         </nav>
         <span class="footer-copy">© 2026</span>
     </footer>
+    <script src="./js/menu.js" defer></script>
 </body>
 </html>

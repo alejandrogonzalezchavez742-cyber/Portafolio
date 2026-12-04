@@ -30,10 +30,13 @@
                 <span class="brand-name">Alejandro González Chávez</span>
             </a>
             <nav class="header-menu" aria-label="Navegación principal">
-                <a class="header-menu-link" href="index.html#servicios">Servicios</a>
-                <a class="header-menu-link" href="#proyectos" aria-current="page">Proyectos</a>
-                <a class="header-menu-link" href="about.html">Sobre mí</a>
+                <div class="header-links" id="menu-principal">
+                    <a class="header-menu-link" href="index.html#servicios">Servicios</a>
+                    <a class="header-menu-link" href="#proyectos" aria-current="page">Proyectos</a>
+                    <a class="header-menu-link" href="about.html">Sobre mí</a>
+                </div>
                 <a class="header-cta" href="index.html#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
             </nav>
         </div>
     </header>
@@ -428,5 +431,6 @@
         <span class="footer-copy">© 2026</span>
     </footer>
     <script src="./js/project-gallery.js" defer></script>
+    <script src="./js/menu.js" defer></script>
 </body>
 </html>
