@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pinguin-dev.netlify.app/sitemap.xml
+Sitemap: https://pingui-dev.netlify.app/sitemap.xml

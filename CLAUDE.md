@@ -4,7 +4,7 @@
 
 Portafolio personal de Alejandro González Chávez, escrito principalmente en español. El sitio principal es estático (HTML, CSS y JavaScript vanilla en `js/`), sin framework. El repositorio también contiene demos independientes dentro de `Proyectos/`.
 
-El sitio está publicado en producción en https://pinguin-dev.netlify.app. Netlify publica la raíz del repo (`publish = "."`) y en cada deploy ejecuta el build de `Proyectos/Clima` (ver `netlify.toml`). Todo lo que se sube a `main` queda público.
+El sitio está publicado en producción en https://pingui-dev.netlify.app. Netlify publica la raíz del repo (`publish = "."`) y en cada deploy ejecuta el build de `Proyectos/Clima` (ver `netlify.toml`). Todo lo que se sube a `main` queda público.
 
 ## Estructura
 
@@ -25,12 +25,12 @@ El sitio está publicado en producción en https://pinguin-dev.netlify.app. Netl
 - No inventes datos personales, enlaces, certificados, resultados ni capacidades. Si un cambio requiere información ausente, deja el contenido existente o pregunta al usuario.
 - Al editar recursos, comprueba que las rutas y nombres respeten mayúsculas, minúsculas y espacios tal como aparecen en el repositorio: Netlify distingue mayúsculas y minúsculas, Windows no.
 - Si editas `css/proyectos.css`, incrementa el `?v=` de su `<link>` en `proyectos.html` para forzar la recarga en caché.
-- Si añades o renombras una página o demo, actualiza `sitemap.xml` con la URL absoluta `https://pinguin-dev.netlify.app/...` y dale a la página su `<meta name="description">` y su `<link rel="canonical">` con esa misma URL. Si cambias el contenido de una página, actualiza su `<lastmod>`. Netlify redirige (301) las páginas HTML cuya ruta lleva mayúsculas (como `Proyectos/...`) a su versión en minúsculas. En sitemap y canónicas usa la URL final (p. ej. `/proyectos/ritmo/`, `/proyectos/pro_video/video`). En los enlaces a las demos usa rutas en minúsculas que funcionen también en local (`proyectos/ritmo/`, `proyectos/pro_video/video.html`). Comprueba cada URL con `curl -s -o /dev/null -w "%{http_code}"` (debe dar 200, no 301). Las imágenes y los CSS/JS no se redirigen: conserva su ruta exacta. Las etiquetas Open Graph/Twitter (imagen `assets/og-ach.png`) solo están en `index.html`.
+- Si añades o renombras una página o demo, actualiza `sitemap.xml` con la URL absoluta `https://pingui-dev.netlify.app/...` y dale a la página su `<meta name="description">` y su `<link rel="canonical">` con esa misma URL. Si cambias el contenido de una página, actualiza su `<lastmod>`. Netlify redirige (301) las páginas HTML cuya ruta lleva mayúsculas (como `Proyectos/...`) a su versión en minúsculas. En sitemap y canónicas usa la URL final (p. ej. `/proyectos/ritmo/`, `/proyectos/pro_video/video`). En los enlaces a las demos usa rutas en minúsculas que funcionen también en local (`proyectos/ritmo/`, `proyectos/pro_video/video.html`). Comprueba cada URL con `curl -s -o /dev/null -w "%{http_code}"` (debe dar 200, no 301). Las imágenes y los CSS/JS no se redirigen: conserva su ruta exacta. Las etiquetas Open Graph/Twitter (imagen `assets/og-ach.png`) solo están en `index.html`.
 - Codificación: todo es UTF-8, pero `index.html`, `about.html`, `js/contact-copy.js`, `README.md` y `CLAUDE.md` llevan BOM y el resto no. No añadas ni quites el BOM ni reescribas archivos completos como efecto secundario; prefiere ediciones puntuales.
 
 ## Comandos y validación
 
-No hay tests. Linter: `npm --prefix lint run lint` (o `html`, `css`, `js`); la primera vez, `npm --prefix lint install`. Mantén las herramientas en `lint/`: un `package.json` en la raíz haría que Netlify las instale y publique. Para cambios en HTML/CSS, inspecciona el diff y confirma que las referencias a recursos sigan siendo válidas. Para probar en navegador, sirve el repo por HTTP (`python -m http.server 8000`): `Ritmo`, `Pro_video` y `Clima` no funcionan con `file://`. Tras subir a `main`, puedes comprobar el resultado en https://pinguin-dev.netlify.app.
+No hay tests. Linter: `npm --prefix lint run lint` (o `html`, `css`, `js`); la primera vez, `npm --prefix lint install`. Mantén las herramientas en `lint/`: un `package.json` en la raíz haría que Netlify las instale y publique. Para cambios en HTML/CSS, inspecciona el diff y confirma que las referencias a recursos sigan siendo válidas. Para probar en navegador, sirve el repo por HTTP (`python -m http.server 8000`): `Ritmo`, `Pro_video` y `Clima` no funcionan con `file://`. Tras subir a `main`, puedes comprobar el resultado en https://pingui-dev.netlify.app.
 
 ## Git
 
