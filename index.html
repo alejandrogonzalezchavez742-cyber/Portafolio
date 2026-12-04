@@ -27,10 +27,13 @@
         <div class="header-container">
             <a class="brand" href="index.html" aria-label="Alejandro González Chávez, inicio"><span class="brand-mark">ACh</span><span class="brand-name">Alejandro González Chávez</span></a>
             <nav class="header-menu" aria-label="Navegación principal">
-                <a class="header-menu-link" href="#servicios">Servicios</a>
-                <a class="header-menu-link" href="#proyectos">Proyectos</a>
-                <a class="header-menu-link" href="about.html">Sobre mí</a>
+                <div class="header-links" id="menu-principal">
+                    <a class="header-menu-link" href="#servicios">Servicios</a>
+                    <a class="header-menu-link" href="#proyectos">Proyectos</a>
+                    <a class="header-menu-link" href="about.html">Sobre mí</a>
+                </div>
                 <a class="header-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
             </nav>
         </div>
     </header>
@@ -103,7 +106,7 @@
                         <span class="contact-method-label">CORREO ELECTRÓNICO</span>
                     </div>
                     <div class="contact-value-row">
-                        <a class="contact-value" href="mailto:alejandrogonzalezchavez742@gmail.com">alejandrogonzalezchavez742@gmail.com</a>
+                        <a class="contact-value" href="mailto:alejandrogonzalezchavez742@gmail.com">alejandrogonzalezchavez742<wbr>@gmail.com</a>
                         <button class="copy-button" type="button" data-copy="alejandrogonzalezchavez742@gmail.com" data-copy-label="correo" aria-label="Copiar correo" title="Copiar correo">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
                         </button>
@@ -147,5 +150,6 @@
     </main>
     <footer class="home-footer"><a class="footer-brand" href="index.html">Alejandro González Chávez</a><span>Desarrollo web e IA aplicada</span><nav aria-label="Enlaces del pie de página"><a href="about.html">Sobre mí</a><a href="certificados.html">Certificados</a><a href="proyectos.html">Proyectos</a><a href="terminos.html">Términos y condiciones</a></nav><span class="footer-copy">© 2026</span></footer>
     <script src="./js/contact-copy.js" defer></script>
+    <script src="./js/menu.js" defer></script>
 </body>
 </html>
