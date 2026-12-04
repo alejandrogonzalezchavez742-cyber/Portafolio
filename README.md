@@ -1,6 +1,8 @@
 ﻿# Portafolio de Alejandro González Chávez
 
-Portafolio personal para presentar mi perfil, proyectos y certificaciones en desarrollo web y diseño UX/UI. El sitio está escrito en español y utiliza HTML y CSS; incluye demos web independientes en la carpeta `Proyectos/`.
+Portafolio personal para presentar mi perfil, proyectos y certificaciones en desarrollo web y diseño UX/UI. El sitio está escrito en español con HTML, CSS y JavaScript sin frameworks, e incluye demos web independientes en la carpeta `Proyectos/`.
+
+Sitio publicado: https://pingui-dev.netlify.app
 
 ## Contenido
 
@@ -8,21 +10,25 @@ Portafolio personal para presentar mi perfil, proyectos y certificaciones en des
 - `about.html`: información sobre el perfil.
 - `proyectos.html`: selección de proyectos y enlaces a las demos.
 - `certificados.html`: certificados.
+- `aviso-privacidad.html` y `terminos.html`: aviso de privacidad y términos de uso.
 - `css/`: estilos del sitio principal.
+- `js/`: scripts del sitio principal (copiar datos de contacto y galería de imágenes de proyectos).
 - `img/` y `assets/`: imágenes y recursos visuales.
-- `Proyectos/`: demos independientes, como Clima, Ritmo, Culturama, Pro Fokus, Pro Music y Pro Video.
+- `sitemap.xml` y `robots.txt`: indexación en buscadores.
+- `Proyectos/`: demos independientes: Clima, Ritmo, Culturama, Fokus (`Pro_Fokus`), Fake Music (`Pro_music`) y WolfPlay (`Pro_video`).
+- `lint/`: herramientas de revisión de código (ver abajo).
 
 ## Cómo verlo
 
-No se requiere instalación para el sitio principal. Abre `index.html` directamente en un navegador.
+No se requiere instalación para el sitio principal. Puedes abrir `index.html` directamente en un navegador, pero se recomienda servirlo por HTTP: los enlaces a las demos y varias demos (Clima, Ritmo y WolfPlay) no funcionan bien como archivo `file://`.
 
-Si prefieres servirlo localmente, desde la raíz del repositorio puedes ejecutar:
+Desde la raíz del repositorio:
 
 ```bash
 python -m http.server 8000
 ```
 
-Luego visita [http://localhost:8000](http://localhost:8000). También puedes abrir directamente las páginas HTML de cada demo dentro de `Proyectos/`; revisa el README de la demo cuando exista.
+Luego visita [http://localhost:8000](http://localhost:8000). Cada demo tiene su propio README con sus detalles.
 
 La demo **Clima** usa React y Vite, así que no debe abrirse como archivo `file://`. Para desarrollarla, entra en `Proyectos/Clima` y ejecuta `npm install` y `npm run dev`.
 
@@ -63,11 +69,17 @@ Las herramientas viven en `lint/` y no en la raíz para que Netlify no las insta
 
 ## Tecnologías
 
-- HTML
-- CSS
-- JavaScript en algunas demos
+- HTML, CSS y JavaScript sin frameworks en el sitio principal y en la mayoría de las demos.
+- React, Vite y Tailwind en la demo Clima, con su propio proceso de build.
+- TypeScript en la demo Fake Music: `src/ts/` se compila a `src/js/`.
+- Netlify para el despliegue.
 
-El proceso de build de Clima está definido en su propia carpeta; el resto del portafolio sigue siendo HTML y CSS estáticos.
+## Flujo de trabajo con Git
+
+- `main` es producción: cada push a `main` se publica en Netlify.
+- `develop` integra los cambios ya revisados.
+- El trabajo se hace en ramas `feature/*`, `fix/*`, `chore/*` o `docs/*` creadas desde `develop`, que se integran en `develop` cuando el linter pasa.
+- `develop` se integra en `main` para publicar.
 
 ## Nota de estructura
 
