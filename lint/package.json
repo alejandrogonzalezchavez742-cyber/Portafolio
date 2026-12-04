@@ -1,0 +1,19 @@
+{
+  "name": "portafolio-lint",
+  "private": true,
+  "description": "Revisión de HTML, CSS y JavaScript del portafolio. No forma parte del sitio publicado.",
+  "scripts": {
+    "lint": "npm run html && npm run css && npm run js",
+    "html": "cd .. && html-validate --config lint/htmlvalidate.json *.html Proyectos/Culturama/index.html Proyectos/Pro_Fokus/index.html Proyectos/Pro_music/music.html Proyectos/Pro_video/video.html Proyectos/Ritmo/index.html",
+    "css": "cd .. && stylelint --config lint/stylelint.config.json \"css/**/*.css\"",
+    "js": "cd .. && eslint --config lint/eslint.config.mjs js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.25.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-recommended": "^18.0.0"
+  }
+}

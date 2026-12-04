@@ -30,7 +30,7 @@ El sitio está publicado en producción en https://pinguin-dev.netlify.app. Netl
 
 ## Comandos y validación
 
-No hay `package.json` en la raíz ni tests. Para cambios en HTML/CSS, inspecciona el diff y confirma que las referencias a recursos sigan siendo válidas. Para probar en navegador, sirve el repo por HTTP (`python -m http.server 8000`): `Ritmo`, `Pro_video` y `Clima` no funcionan con `file://`. Tras subir a `main`, puedes comprobar el resultado en https://pinguin-dev.netlify.app.
+No hay tests. Linter: `npm --prefix lint run lint` (o `html`, `css`, `js`); la primera vez, `npm --prefix lint install`. Mantén las herramientas en `lint/`: un `package.json` en la raíz haría que Netlify las instale y publique. Para cambios en HTML/CSS, inspecciona el diff y confirma que las referencias a recursos sigan siendo válidas. Para probar en navegador, sirve el repo por HTTP (`python -m http.server 8000`): `Ritmo`, `Pro_video` y `Clima` no funcionan con `file://`. Tras subir a `main`, puedes comprobar el resultado en https://pinguin-dev.netlify.app.
 
 ## Git
 

@@ -78,7 +78,7 @@
                         <p class="project-feature__availability">Código fuente privado</p>
                     </div>
 
-                    <div class="project-feature__gallery" aria-label="Capturas de Krono">
+                    <div class="project-feature__gallery" role="group" aria-label="Capturas de Krono">
                         <figure class="project-feature__screen project-feature__screen--main">
                             <button class="project-feature__screen-button" type="button" data-gallery-group="krono" data-gallery-index="0">
                                 <img src="https://raw.githubusercontent.com/alejandrogonzalezchavez742-cyber/Java_Krono/main/docs/capturas/calendario-claro.png" alt="Calendario de Krono en modo claro, con eventos del día, marcas por categoría y próximos avisos" fetchpriority="high">
@@ -134,7 +134,7 @@
                         <p class="project-feature__availability">Procesamiento local con Ollama · requiere PostgreSQL y modelos locales</p>
                     </div>
 
-                    <div class="project-feature__gallery" aria-label="Capturas de Extracto">
+                    <div class="project-feature__gallery" role="group" aria-label="Capturas de Extracto">
                         <figure class="project-feature__screen project-feature__screen--main">
                             <button class="project-feature__screen-button" type="button" data-gallery-group="extracto" data-gallery-index="0">
                                 <img src="./img/Proyectos/Extracto/subida-y-extraccion.png" alt="Pantalla de Extracto con la carga de archivos, vista previa del recibo y datos extraídos" fetchpriority="high">
@@ -213,7 +213,7 @@
                         <p class="project-feature__availability">Código fuente privado</p>
                     </div>
 
-                    <div class="project-feature__gallery" aria-label="Capturas de MiniFig Vault">
+                    <div class="project-feature__gallery" role="group" aria-label="Capturas de MiniFig Vault">
                         <figure class="project-feature__screen project-feature__screen--main">
                             <button class="project-feature__screen-button" type="button" data-gallery-group="minifig" data-gallery-index="0">
                                 <img src="./img/Proyectos/MinifigVault/inicio.png" alt="Página de inicio de MiniFig Vault" loading="lazy" decoding="async">
@@ -392,6 +392,7 @@
             <button class="project-lightbox__control" type="button" data-gallery-previous aria-label="Imagen anterior"><span aria-hidden="true">←</span></button>
             <figure class="project-lightbox__figure">
                 <div class="project-lightbox__viewport">
+                    <!-- [html-validate-disable-next element-required-attributes -- el src lo asigna JavaScript al abrir el visor] -->
                     <img class="project-lightbox__image" data-lightbox-image alt="">
                 </div>
                 <figcaption class="project-lightbox__caption" aria-live="polite">
