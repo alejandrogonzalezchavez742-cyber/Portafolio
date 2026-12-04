@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://pinguin-dev.netlify.app/</loc>
+        <loc>https://pingui-dev.netlify.app/</loc>
         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/about.html</loc>
+        <loc>https://pingui-dev.netlify.app/about.html</loc>
         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/proyectos.html</loc>
+        <loc>https://pingui-dev.netlify.app/proyectos.html</loc>
         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/certificados.html</loc>
+        <loc>https://pingui-dev.netlify.app/certificados.html</loc>
         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/aviso-privacidad.html</loc>
+        <loc>https://pingui-dev.netlify.app/aviso-privacidad.html</loc>
         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/terminos.html</loc>
+        <loc>https://pingui-dev.netlify.app/terminos.html</loc>
         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/proyectos/clima/dist/</loc>
+        <loc>https://pingui-dev.netlify.app/proyectos/clima/dist/</loc>
         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/proyectos/ritmo/</loc>
+        <loc>https://pingui-dev.netlify.app/proyectos/ritmo/</loc>
         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/proyectos/culturama/</loc>
+        <loc>https://pingui-dev.netlify.app/proyectos/culturama/</loc>
         <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/proyectos/pro_fokus/</loc>
+        <loc>https://pingui-dev.netlify.app/proyectos/pro_fokus/</loc>
         <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/proyectos/pro_video/video</loc>
+        <loc>https://pingui-dev.netlify.app/proyectos/pro_video/video</loc>
         <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-        <loc>https://pinguin-dev.netlify.app/proyectos/pro_music/music</loc>
+        <loc>https://pingui-dev.netlify.app/proyectos/pro_music/music</loc>
         <lastmod>2026-11-30</lastmod>
     </url>
 </urlset>
