@@ -61,7 +61,7 @@
                         <p class="eyebrow">PARA EMPEZAR</p>
                         <h2 id="featured-heading">Destacado para ti</h2>
                     </div>
-                    <div class="carousel-controls" aria-label="Controles de destacados">
+                    <div class="carousel-controls" role="group" aria-label="Controles de destacados">
                         <span class="carousel-count" id="highlight-count" aria-live="polite">01 / 03</span>
                         <button class="icon-button" type="button" data-highlight-step="-1" aria-label="Ver destacado anterior">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
@@ -84,7 +84,7 @@
             </section>
 
             <section class="category-section" id="explorar" aria-labelledby="categories-title">
-                <div class="category-toolbar" aria-labelledby="categories-title">
+                <div class="category-toolbar" role="group" aria-labelledby="categories-title">
                     <div class="category-toolbar__heading">
                         <h2 id="categories-title">Explora por categoría</h2>
                         <button class="text-button" id="clear-filters" type="button" hidden>Limpiar filtros</button>
@@ -141,6 +141,7 @@
 
     <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title">
         <button class="icon-button event-dialog__close" id="dialog-close" type="button" aria-label="Cerrar detalles">×</button>
+        <!-- [html-validate-disable-next element-required-attributes -- el src lo asigna JavaScript al abrir el visor] -->
         <img class="event-dialog__image" id="dialog-image" alt="">
         <div class="event-dialog__body">
             <span class="category-tag category-tag--light" id="dialog-category"></span>
