@@ -30,7 +30,7 @@ La demo **Ritmo** es una aplicación independiente de HTML, CSS y JavaScript; no
 
 ## Despliegue en Netlify
 
-El archivo `netlify.toml` configura el despliegue del portafolio completo desde la raíz del repositorio. Netlify instala las dependencias de Clima, genera `Proyectos/Clima/dist` y publica el resto de las páginas y recursos junto con esa demo.
+El archivo `netlify.toml` configura el despliegue del portafolio completo desde la raíz del repositorio. Netlify instala las dependencias de Clima, genera `Proyectos/Clima/dist`, borra `Proyectos/Clima/node_modules` para no publicarlo y publica el resto de las páginas y recursos junto con esa demo.
 
 1. Sube el repositorio a GitHub.
 2. En Netlify, crea un sitio desde ese repositorio.
