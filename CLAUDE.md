@@ -26,6 +26,7 @@ El sitio está publicado en producción en https://pingui-dev.netlify.app. Netli
 - Al editar recursos, comprueba que las rutas y nombres respeten mayúsculas, minúsculas y espacios tal como aparecen en el repositorio: Netlify distingue mayúsculas y minúsculas, Windows no.
 - Si editas `css/proyectos.css`, incrementa el `?v=` de su `<link>` en `proyectos.html` para forzar la recarga en caché.
 - Si añades o renombras una página o demo, actualiza `sitemap.xml` con la URL absoluta `https://pingui-dev.netlify.app/...` y dale a la página su `<meta name="description">` y su `<link rel="canonical">` con esa misma URL. Si cambias el contenido de una página, actualiza su `<lastmod>`. Netlify redirige (301) las páginas HTML cuya ruta lleva mayúsculas (como `Proyectos/...`) a su versión en minúsculas. En sitemap y canónicas usa la URL final (p. ej. `/proyectos/ritmo/`, `/proyectos/pro_video/video`). En los enlaces a las demos usa rutas en minúsculas que funcionen también en local (`proyectos/ritmo/`, `proyectos/pro_video/video.html`). Comprueba cada URL con `curl -s -o /dev/null -w "%{http_code}"` (debe dar 200, no 301). Las imágenes y los CSS/JS no se redirigen: conserva su ruta exacta. Las 6 páginas principales tienen etiquetas Open Graph/Twitter con la imagen `assets/og-ach.png`; `og:title`, `og:description` y `og:url` repiten el `<title>`, la descripción y la URL canónica de cada página. Mantenlos sincronizados y añade el mismo bloque a las páginas nuevas. Las demos no tienen Open Graph.
+- Imágenes del sitio principal: usa WebP (calidad ~85). La excepción es `assets/og-ach.png`, que se queda en PNG porque algunas redes no muestran WebP en las vistas previas.
 - Codificación: todo es UTF-8, pero `index.html`, `about.html`, `js/contact-copy.js`, `README.md` y `CLAUDE.md` llevan BOM y el resto no. No añadas ni quites el BOM ni reescribas archivos completos como efecto secundario; prefiere ediciones puntuales.
 
 ## Comandos y validación
@@ -34,6 +35,8 @@ No hay tests. Linter: `npm --prefix lint run lint` (o `html`, `css`, `js`); la p
 
 ## Git
 
+- Flujo: crea una rama (`feature/*`, `fix/*`, `chore/*`, `docs/*`, `perf/*`) desde `develop`; cuando el linter pase, intégrala en `develop` con `--no-ff` y súbela. Pasa `develop` a `main` solo cuando el usuario lo pida: cada push a `main` despliega en Netlify y consume créditos de build. Tras integrar, deja `develop` al día con `main` y borra las ramas ya integradas.
+- Commits en español, en imperativo de tercera persona ("Añade…", "Corrige…"), sin prefijos de Conventional Commits.
 - Mantén los cambios acotados a lo que pidió el usuario.
 - No reviertas cambios ajenos ni sobrescribas trabajo local sin autorización explícita.
 - Antes de terminar, resume los archivos modificados y las comprobaciones realizadas; indica con claridad si no fue posible validar visualmente.
