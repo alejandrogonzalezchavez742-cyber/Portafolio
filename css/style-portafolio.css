@@ -531,6 +531,11 @@ main {
     .work-card:first-child { grid-column: 1 / -1; }
     .work-card:first-child .work-image { height: 310px; }
 }
+@media (max-width: 1180px) {
+    .home-footer { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+    .home-footer nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; gap: 2px 18px; }
+    .footer-copy { grid-column: 1 / -1; justify-self: end; }
+}
 @media (max-width: 700px) {
     .home-page .header { padding: 0 5%; }
     .home-page .header-container { min-height: 70px; flex-direction: row; align-items: center; }
