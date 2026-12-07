@@ -9,7 +9,7 @@ El sitio está publicado en producción en https://pingui-dev.netlify.app. Netli
 ## Estructura
 
 - `index.html`, `about.html`, `proyectos.html`, `certificados.html`, `aviso-privacidad.html`, `terminos.html`: páginas del portafolio. Todas usan `css/style-portafolio.css`.
-- `sitemap.xml` y `robots.txt`: SEO. El sitio no usa Google Search Console: no añadas archivos ni metas de verificación.
+- `sitemap.xml`, `robots.txt`, `googlee5e20b7aaba47979.html` y la meta `google-site-verification` de `index.html`: SEO y verificación de Google Search Console. No borres ni renombres los archivos de verificación.
 - Demos en `Proyectos/` (algunas tienen README propio; `Pro_music` tiene su propio `CLAUDE.md`):
   - `Clima`: React + Vite + Tailwind. Se compila con `npm --prefix Proyectos/Clima run build`, y el portafolio enlaza `Proyectos/Clima/dist/index.html`. `dist/` está versionado.
   - `Pro_music`: TypeScript. `src/ts/` compila a `src/js/` (versionado) con `npm run build`. No edites a mano `src/js/`.
