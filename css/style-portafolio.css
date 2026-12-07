@@ -501,6 +501,25 @@ main {
 .step-index { display: inline-block; margin-bottom: 36px; color: #748546; font-size: .65rem; font-weight: 700; letter-spacing: .1em; }
 .step-card h3 { margin-bottom: 11px; font-size: 1.12rem; letter-spacing: -.035em; }
 .step-card p { max-width: 290px; color: #656c5d; font-size: .79rem; line-height: 1.75; }
+.faq-section { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 60px; padding: 112px max(8%, calc((100vw - 1200px) / 2)); background: var(--home-paper); color: var(--home-ink); }
+.home-page .faq-section .eyebrow { margin-bottom: 16px; color: #687342; }
+.faq-head h2 { font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 600; letter-spacing: -.07em; line-height: 1.02; }
+.faq-list { border-top: 1px solid #cfd2c5; }
+.faq-item { border-bottom: 1px solid #cfd2c5; }
+.faq-item summary { position: relative; padding: 22px 40px 22px 0; color: var(--home-ink); font-size: 1rem; font-weight: 600; letter-spacing: -.02em; list-style: none; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { position: absolute; top: 50%; right: 4px; color: #748546; font-size: 1.2rem; font-weight: 400; content: '+'; transform: translateY(-50%); transition: transform 160ms ease; }
+.faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-item summary:focus-visible { outline: 2px solid #748546; outline-offset: 4px; }
+.faq-item p { max-width: 620px; padding: 0 40px 24px 0; color: #61675a; font-size: .84rem; line-height: 1.75; }
+.faq-item a { color: #303827; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.home-page .faq-item a:focus-visible { outline-color: #748546; }
+@media (max-width: 700px) {
+    .faq-section { grid-template-columns: 1fr; gap: 32px; padding: 78px 6%; }
+    .faq-head h2 { font-size: clamp(2.35rem, 9vw, 3.6rem); }
+    .faq-item summary { padding-right: 32px; font-size: .95rem; }
+    .faq-item p { padding-right: 0; }
+}
 .contact-section { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); grid-template-rows: auto auto; align-items: start; gap: 45px; row-gap: 22px; min-height: 390px; padding: 95px max(8%, calc((100vw - 1200px) / 2)); overflow: hidden; background: var(--home-acid); color: var(--home-ink); }
 .home-page .contact-section .eyebrow { color: #47542b; }
 .contact-copy { position: relative; z-index: 1; grid-column: 1; grid-row: 1; }

@@ -1,0 +1,37 @@
+# Alejandro González Chávez (pingui-dev)
+
+> Desarrollador web. Crea sitios web, automatizaciones y soluciones con inteligencia artificial para ayudar a negocios a atender mejor y reducir tareas repetitivas. Sitio en español.
+
+Elige la herramienta según el problema: a veces basta una web clara; otras, conviene automatizar o integrar IA. La IA se incorpora solo cuando aporta valor, con límites claros y revisión humana donde importa.
+
+Contacto: alejandrogonzalezchavez742@gmail.com · Teléfono / WhatsApp: +52 3531157267 · LinkedIn: https://www.linkedin.com/in/alejandro-gonzalez-chavez
+
+## Servicios
+
+- [Diseño y desarrollo web](https://pingui-dev.netlify.app/#servicios): sitios de servicios y portafolios, landing pages para campañas y mejoras a una web existente.
+- [Automatización de procesos](https://pingui-dev.netlify.app/#servicios): captura y organización de solicitudes, notificaciones y seguimiento, e integración entre herramientas.
+- [Implementaciones con IA](https://pingui-dev.netlify.app/#servicios): asistentes para preguntas frecuentes, clasificación y resumen de información, y búsqueda en documentos y contenidos.
+
+## Páginas principales
+
+- [Inicio](https://pingui-dev.netlify.app/): servicios, proyectos destacados, forma de trabajo, preguntas frecuentes y contacto.
+- [Sobre mí](https://pingui-dev.netlify.app/about.html): perfil de Alejandro González Chávez, desarrollador Full Stack con enfoque en desarrollo web, UX/UI e integración de soluciones digitales.
+- [Proyectos](https://pingui-dev.netlify.app/proyectos.html): aplicaciones y demos web.
+- [Certificados](https://pingui-dev.netlify.app/certificados.html): certificaciones de negocio, agilidad, HTML/CSS, JavaScript, TypeScript, React y accesibilidad.
+
+## Proyectos
+
+- [Krono](https://pingui-dev.netlify.app/proyectos.html#project-krono-title): aplicación de escritorio que reúne calendario, gastos de tarjetas y directorio. Java 21, JavaFX y PostgreSQL.
+- [Extracto](https://pingui-dev.netlify.app/proyectos.html#project-extracto-title): aplicación local para organizar facturas, recibos y contratos; extrae datos con IA, los guarda en PostgreSQL y permite consultarlos con búsqueda semántica.
+- [MiniFig Vault](https://pingui-dev.netlify.app/proyectos.html#project-minifig-title): aplicación web para organizar sets LEGO y minifiguras.
+- [Clima](https://pingui-dev.netlify.app/proyectos/clima/dist/): tiempo actual y pronóstico de siete días para tus ciudades favoritas.
+- [Ritmo](https://pingui-dev.netlify.app/proyectos/ritmo/): tablero Kanban para organizar actividades y prioridades.
+- [Culturama](https://pingui-dev.netlify.app/proyectos/culturama/): descubrimiento de eventos y actividades culturales.
+- [Fokus](https://pingui-dev.netlify.app/proyectos/pro_fokus/): priorización de tareas y sesiones de enfoque y descanso.
+- [WolfPlay](https://pingui-dev.netlify.app/proyectos/pro_video/video): interfaz de videos con categorías, búsqueda y biblioteca personal.
+- [Fake Music](https://pingui-dev.netlify.app/proyectos/pro_music/music): catálogo de podcasts con favoritos y playlists.
+
+## Optional
+
+- [Aviso de privacidad](https://pingui-dev.netlify.app/aviso-privacidad.html)
+- [Términos y condiciones](https://pingui-dev.netlify.app/terminos.html)
