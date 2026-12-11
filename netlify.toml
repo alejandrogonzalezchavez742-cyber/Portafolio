@@ -6,3 +6,15 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Cabeceras de seguridad para todas las rutas.
+# La CSP solo limita marcos, <base> y plugins; no restringe scripts ni estilos
+# para no romper Google Analytics, el JSON-LD ni las demos.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy = "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
